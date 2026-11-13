@@ -1,8 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "awsAuthRefresh": "aws sso login --profile claude",
+  "apiKeyHelper": "python3 -c \"import json,os;print(json.load(open(os.path.expanduser('~/.pi/agent/auth.json')))['litellm']['key'])\"",
   "cleanupPeriodDays": 365,
   "env": {
+    "ANTHROPIC_BASE_URL": "https://tools.dev.imprivata.cloud/litellm-poc",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "us.anthropic.claude-haiku-5-5",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "us.anthropic.claude-opus-5-5[1m]",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "us.anthropic.claude-sonnet-5-5",
@@ -10,9 +12,7 @@
     "AWS_PROFILE": "claude",
     "AWS_REGION": "us-east-1",
     "AWS_SDK_LOAD_CONFIG": "1",
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_USE_BEDROCK": "1",
-    "RTK_HOOK_AUDIT": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "includeCoAuthoredBy": false,
   "permissions": {
@@ -29,10 +29,8 @@
       "mcp__plugin_ketch_ketch__*",
       "mcp__plugin_context7_context7__*",
       "mcp__plugin_cq_cq__*",
-      "Bash(rtk:*)",
       "Bash(chezmoi:*)",
       "Bash(bd:*)",
-      "Bash(br:*)",
       "Bash(git:*)",
       "Bash(gh:*)",
       "Bash(curl:*)",
@@ -113,11 +111,6 @@
             "type": "command",
             "command": "~/.claude/hooks/security_audit_nudge.py",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/steer_help_grep.py",
-            "timeout": 10
           }
         ]
       }
@@ -138,11 +131,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "rtk hook claude",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "~/.claude/hooks/block_pip.py",
             "timeout": 10
           },
@@ -160,11 +148,6 @@
             "type": "command",
             "command": "bash ~/.claude/hooks/allow_sandboxed_bash.sh",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/steer_broad_search.py",
-            "timeout": 10
           }
         ]
       }
@@ -177,11 +160,6 @@
             "type": "command",
             "command": "~/.claude/hooks/session_start.py",
             "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/steer_search_discipline.py",
-            "timeout": 10
           }
         ]
       },
@@ -192,11 +170,6 @@
             "type": "command",
             "command": "~/.claude/hooks/session_start.py",
             "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/steer_search_discipline.py",
-            "timeout": 10
           }
         ]
       },
@@ -207,11 +180,6 @@
             "type": "command",
             "command": "~/.claude/hooks/session_start.py",
             "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/steer_search_discipline.py",
-            "timeout": 10
           }
         ]
       },
@@ -222,21 +190,6 @@
             "type": "command",
             "command": "~/.claude/hooks/session_start.py",
             "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/steer_search_discipline.py",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash '/home/mattniedelman/.claude/hooks/herdr-agent-state.sh' session",
-            "timeout": 10
           }
         ]
       }
@@ -248,20 +201,10 @@
             "type": "command",
             "command": "~/.claude/hooks/session_reflect.py",
             "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/brag_capture.py",
-            "timeout": 15
           }
         ]
       }
     ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.local/bin/starship-claude",
-    "padding": 0
   },
   "enabledPlugins": {},
   "extraKnownMarketplaces": {
