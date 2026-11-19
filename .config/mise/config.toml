@@ -181,6 +181,10 @@ goss = "latest"
 "aqua:alibaba/open-code-review" = "latest"
 "pipx:agentsview" = "latest"
 "aqua:agentgateway/agentgateway/agentgateway" = "latest"
+"npm:issue-graph" = "latest"
+"npm:@the-open-engine-company/zeroshot" = "latest"
+vale = "latest"
+"npm:skills" = "latest"
 
 [env]
 HK_MISE = "1"
