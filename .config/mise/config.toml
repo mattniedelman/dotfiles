@@ -171,13 +171,7 @@ HK_MISE = "1"
 # plugins can read the versions files used by other version managers (if enabled by the plugin)
 # for example, .nvmrc in the case of node's nvm
 
-# configure `mise install` to always keep the downloaded archive
-always_keep_download = false  # deleted after install by default
 always_keep_install = false  # deleted on failure by default
-
-# configure how frequently (in minutes) to fetch updated plugin repository changes
-# this is updated whenever a new runtime is installed
-plugin_autoupdate_last_check_duration = "1 week"  # set to 0 to disable updates
 
 verbose = false  # set to true to see full installation output, see `MISE_VERBOSE`
 http_timeout = "30s"  # set the timeout for http requests as duration string, see `MISE_HTTP_TIMEOUT`
