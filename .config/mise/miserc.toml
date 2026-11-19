@@ -1,0 +1,3 @@
+# Worktree checkouts of this repo carry a copy of config.toml under
+# ~/worktrees, which mise loads as a project config and warns about.
+ignored_config_paths = ["~/worktrees/**/.config/mise/config.toml"]
