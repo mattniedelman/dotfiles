@@ -193,8 +193,6 @@ SKILLSPECTOR_MODEL = "unsloth/Qwen3.6-35B-A3B-NVFP4-Fast"
 # plugins can read the versions files used by other version managers (if enabled by the plugin)
 # for example, .nvmrc in the case of node's nvm
 
-# configure `mise install` to always keep the downloaded archive
-always_keep_download = false  # deleted after install by default
 always_keep_install = false  # deleted on failure by default
 
 
