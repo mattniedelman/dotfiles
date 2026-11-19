@@ -45,3 +45,6 @@ megalinter-reports/
 .beads/
 issues.jsonl
 .desloppify/
+
+# Agent drafts of content posted under my name (linted by Vale via pi-lens)
+.pi-drafts/
