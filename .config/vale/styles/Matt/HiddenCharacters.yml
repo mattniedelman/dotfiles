@@ -1,0 +1,26 @@
+# Characters that look like ordinary text but are not: zero-width characters,
+# non-breaking, thin and narrow spaces, soft hyphens, and words that mix Latin
+# with Cyrillic or Greek lookalike letters (ai-writing-detector normalization
+# checks). AGENTS.md requires regular spaces. On for all Markdown.
+extends: existence
+message: "Hidden or lookalike character in '%s'. Retype it with plain ASCII."
+level: error
+nonword: true
+tokens:
+  - '[\x{200B}-\x{200D}\x{2060}\x{FEFF}\x{00AD}]'
+  - '[\x{00A0}\x{2007}\x{2009}\x{202F}]'
+  - '\p{Latin}+[\p{Cyrillic}\p{Greek}][\p{L}]*'
+  - '[\p{Cyrillic}\p{Greek}]+\p{Latin}[\p{L}]*'
+tests:
+  - name: flags a zero-width space
+    input: "x\u200By"
+    contains: Matt.HiddenCharacters
+  - name: flags a non-breaking space
+    input: "a\u00A0b"
+    contains: Matt.HiddenCharacters
+  - name: flags a Cyrillic lookalike inside a word
+    input: "p\u0430ypal"
+    contains: Matt.HiddenCharacters
+  - name: leaves a standalone Greek letter alone
+    input: Set β to 0.9 and α to 0.1.
+    want: ''

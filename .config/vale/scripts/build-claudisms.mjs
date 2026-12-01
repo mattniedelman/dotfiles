@@ -45,9 +45,12 @@ const KEEP = new Set([]);
 const quoted = (display) => [...display.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 const clean = (a) => a.replace(/(?:\u2026|\.\.\.)$/u, "").trim();
 const isPlaceholder = (a) => /\bX\b|\[[^\]]+\]/.test(a);
+// "It's important to note" also matches the uncontracted "It is important to note".
 const toRegex = (a) =>
   a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/\b(it|that|here|there|what|who)'s\b/gi, "$1\u0000")
     .replace(/'/g, "['\\x{2019}]")
+    .replace(/\u0000/g, "(?:['\\x{2019}]s|\\s+is)")
     .replace(/\s+/g, "\\s+");
 
 const levels = { error: [], likely: [], warning: [], suggestion: [] };

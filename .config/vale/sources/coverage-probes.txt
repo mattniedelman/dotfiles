@@ -1,0 +1,81 @@
+# One probe sentence per AI-writing pattern from the avoid-ai-writing, ai-writing-detector,
+# humanizer and writing-whip skills. Format: id|sentence. Run as a .pi-drafts/ file.
+det.transition|Moreover, the cache is warm. Furthermore, the index is small.
+det.chatbot|I hope this helps with the migration.
+det.sycophantic|You're absolutely right about the cache.
+det.filler|In terms of latency, the cache is fine.
+det.generic_conclusion|Only time will tell whether the cache holds.
+det.lets|Let's explore the cache settings.
+det.reasoning|Let me think step by step about the cache.
+det.significance|This release marks a pivotal moment in the evolution of caching.
+det.vague_attrib|Studies show that caches help.
+det.hollow_intensifier|The cache is truly fast and genuinely useful.
+det.emotional_flatline|What surprised me most was the cache size.
+det.lingering|The line I keep coming back to is the cache one.
+det.novelty|This is the failure mode nobody's naming.
+det.cutoff|As of my last update, the cache was the default.
+det.placeholder|Contact [Your Name] for access.
+det.template|This is a big step towards a faster cache.
+det.rhetorical_q|But what does this mean for the cache?
+det.hedge_stack|The cache could potentially help.
+det.future_narrative|Caching may become one of the most important stories of the decade.
+det.real_actual|This shows the real impact of caching.
+det.formulaic_opener|In the rapidly evolving world of caching, speed matters.
+det.speculative_opener|Imagine a world where every query is cached.
+det.launch_intro|Meet Cachely, your new favorite cache.
+det.crowd_contrast|While everyone else was still debating, we shipped the cache.
+det.fake_casual|The cache is fast *chef's kiss* and small.
+det.performed_insight|The cache is not nothing.
+det.staged_discovery|The cache turned out to be the most interesting part of the design.
+det.dev_blog|It just works with sane defaults and zero config.
+det.paren_hedge|The cache (and increasingly, the index) is fast.
+det.confidence|Interestingly, the cache is small.
+det.social_cta|This one is worth your time.
+det.hyphenation|We built a data-source strategy for the cache.
+det.hashtags|We shipped the cache. #caching #performance #devops #engineering
+det.hidden_chars|The x​y cache uses a pаypal-style token.
+hum.not_x_but_y|It is not a cache problem but a design problem.
+hum.oneline_closer|The cache was the answer. Every time.
+hum.deep_saying|Speed is a feature, and every feature is a promise.
+hum.staged_runup|The truth is simple: the cache is slow.
+hum.arguing_noone|Some might say caches are unnecessary, but they are wrong.
+hum.forced_triad|The cache is fast, cheap, and reliable.
+hum.hyphen_pairs|It is a battle-tested, production-ready, developer-friendly cache.
+hum.stacked_qualifiers|It is arguably perhaps somewhat faster.
+hum.inflated_significance|This cache is a testament to engineering excellence.
+hum.vague_connection|The cache is closely tied to broader performance goals.
+hum.ing_rider|The cache shipped Tuesday, highlighting the team's focus on speed.
+hum.sales|Experience blazing-fast caching with our powerful, seamless solution.
+hum.borrowed_authority|As any senior engineer will tell you, caches matter.
+hum.copula_avoid|The cache serves as the main store.
+hum.bold_decoration|The cache is **very** important and **fast**.
+hum.chatbot_residue|Certainly! Here is the updated cache config.
+hum.knowledge_limit|I cannot browse the internet, but the cache likely works.
+hum.doc_about_doc|This document explains how this document is organized.
+hum.reexplain|As you know, a cache stores data for reuse.
+ww.reasoning_leak|I want to be exact about my own role here.
+ww.belabor|I don't mean any of that as cynicism about caches.
+ww.tieback|So, to answer your question: yes, the cache works.
+ww.x_y_question|The result? Devastating.
+ww.signposted|In conclusion, the cache works.
+ww.grandiose|Cache pricing is a meditation on the fate of civilisation.
+ww.concept_label|This is the supervision paradox.
+ww.magic_adverb|The cache quietly fixed the latency.
+ww.quotable|Every metric that rewards volume punishes leverage.
+ww.comma_tail|He answered forty questions, mentoring.
+ww.familiarity|The cache is famously a classic design.
+ww.where_lives|That is where the complexity actually lives.
+ww.not_x_not_y|Not a bug. Not a feature. A design flaw.
+ww.kicker|Here's the kicker: it is cached.
+ww.enumeration|The first reason is speed.
+ww.ornate|The caching landscape is a rich tapestry of frameworks.
+ww.think_of_it|Think of it as a fast shelf.
+ww.unicode|Cache -> store → disk.
+ww.history_analogy|Apple didn't build Uber. Facebook didn't build Spotify.
+ww.false_range|We support everything from small caches to large ones.
+ww.delve|We delve into how to leverage and streamline the cache.
+ww.worth_noting|It bears mentioning that the cache is small.
+ww.despite|Despite these challenges, the cache is a success.
+ww.where_header|## What we do differently
+ww.preamble|Two constraints shape the design.
+ww.counting|One endpoint, rather than four, for two reasons.

@@ -14,8 +14,12 @@ nonword: true
 tokens:
   - '^(?:two|three|four|five|six) (?:things|reasons|constraints|points|ideas|changes|problems|questions|takeaways|lessons|factors|options|ways|continuations) (?:shape|matter|stand out|are worth|worth|to know|drive|explain|define|we wish)\b'
   - '\bI[''\x{2019}]m going to (?:make|cover|walk through|explain) (?:two|three|four|five|a few)\b'
+  - '\bfor (?:two|three|four|five|several) (?:reasons|things)\b'
   - '^(?:the )?(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+) [^.:!?]{1,100}:$'
 tests:
+  - name: flags a mid-sentence counted reason
+    input: One endpoint, rather than four, for two reasons.
+    contains: Matt.CountAnnounce
   - name: flags a counted opener
     input: Two constraints shape the design. The first is cost.
     contains: Matt.CountAnnounce

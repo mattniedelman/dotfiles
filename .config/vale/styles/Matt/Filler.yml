@@ -1,0 +1,27 @@
+# Words that add nothing (ai-writing-detector fillers and hollow intensifiers;
+# avoid-ai-writing "Hedge-stacked predictions"; humanizer "Stacked qualifiers").
+extends: existence
+message: "'%s' is filler. Delete it, or say the specific thing."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bin terms of\b'
+  - '\bthe (?:reality|truth|fact) (?:is|of the matter is) that\b'
+  - '\b(?:truly|genuinely)\b'
+  - '\b(?:to be (?:honest|frank)|quite frankly|frankly speaking)\b'
+  - '\b(?:could|may|might) (?:potentially|possibly|perhaps|conceivably)\b'
+  - '\((?:and |or )?(?:increasingly|notably|importantly|crucially|interestingly|perhaps|arguably),? [^)]{3,60}\)'
+tests:
+  - name: flags in terms of
+    input: In terms of latency, the cache is fine.
+    contains: Matt.Filler
+  - name: flags a hedge stack
+    input: The cache could potentially help.
+    contains: Matt.Filler
+  - name: flags a parenthetical hedge
+    input: The cache (and increasingly, the index) is fast.
+    contains: Matt.Filler
+  - name: leaves a single hedge alone
+    input: The cache could help under load.
+    want: ''

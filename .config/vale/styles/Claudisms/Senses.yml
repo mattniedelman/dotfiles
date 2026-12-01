@@ -67,7 +67,7 @@ tokens:
   - 'the\s+right\s+way'
   - 'points\s+toward'
   - 'worth\s+drawing'
-  - 'what[''\x{2019}]s\s+useful'
+  - 'what(?:[''\x{2019}]s|\s+is)\s+useful'
   - 'nobody\s+I\s+know'
   - 'isn[''\x{2019}]t\s+settled'
   - 'hands\s+it\s+back'

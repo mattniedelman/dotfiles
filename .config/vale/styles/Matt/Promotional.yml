@@ -9,6 +9,11 @@ tokens:
   - 'unprecedented'
   - 'all-in-one'
   - 'world-class'
+  - '(?:blazing|lightning)[- ]fast'
+  - '(?:battle|road|time)-tested'
+  - '(?:production|enterprise|future)-(?:ready|grade|proof)'
+  - '(?:developer|user)-friendly'
+  - 'game[- ]changer'
   - 'best-in-class'
   - 'next-level'
   - 'supercharges?'
@@ -20,6 +25,12 @@ tokens:
   - 'the (?:question|conversation) is (?:coming|going to happen)'
   - '(?:will|is going to) (?:become|get|be) (?:harder|impossible) to ignore'
 tests:
+  - name: flags a stock marketing compound
+    input: It is a battle-tested, production-ready cache.
+    contains: Matt.Promotional
+  - name: flags blazing-fast
+    input: Experience blazing-fast caching.
+    contains: Matt.Promotional
   - name: flags promotional copy
     input: An all-in-one solution that unlocks unprecedented productivity.
     contains: ["'all-in-one'", "'unlocks unprecedented'"]

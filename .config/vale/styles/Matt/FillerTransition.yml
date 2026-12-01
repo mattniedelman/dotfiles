@@ -7,8 +7,14 @@ level: warning
 nonword: true
 tokens:
   - '(?i)\bit bears (?:mentioning|repeating|noting)\b'
-  - '(?:^|(?<=[.!?]\s))(?:Importantly|Interestingly|Notably|Crucially|Ultimately|Essentially|Fundamentally|Basically),'
+  - '(?:^|(?<=[.!?]\s))(?:Moreover|Furthermore|Additionally|Importantly|Interestingly|Notably|Crucially|Ultimately|Essentially|Fundamentally|Basically),'
 tests:
+  - name: flags a stacked additive transition
+    input: The cache is warm. Moreover, the index is small.
+    contains: Matt.FillerTransition
+  - name: leaves a mid-sentence additionally alone
+    input: The tool additionally checks the index.
+    want: ''
   - name: flags a sentence-initial filler
     input: The test passed. Interestingly, it ran twice.
     contains: Matt.FillerTransition

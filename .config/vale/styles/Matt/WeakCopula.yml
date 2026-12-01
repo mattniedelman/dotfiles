@@ -7,7 +7,7 @@ link: https://tropes.fyi/tropes-md
 level: suggestion
 ignorecase: true
 tokens:
-  - '(?:serves|served|serving|stands|stood) as an?'
+  - '(?:serves|served|serving|stands|stood) as (?:an?|the)'
   - '(?:marks|represents) an? (?:pivotal|significant|major|key|turning|new|important)'
   - 'deeply'
   - 'fundamentally'
@@ -22,6 +22,9 @@ tokens:
   - 'from [\w-]+(?: [\w-]+){0,2} to [\w-]+(?: [\w-]+){0,2} to [\w-]+'
   - 'where (?:the |that |this )?[\w-]+ (?:actually|really|truly) lives'
 tests:
+  - name: flags serves as the
+    input: The cache serves as the main store.
+    contains: Matt.WeakCopula
   - name: flags each dodge
     input: |
       The building serves as a reminder. It is arguably the supervision paradox, famously so. That is where the complexity actually lives.
