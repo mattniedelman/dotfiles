@@ -1,0 +1,21 @@
+# Claudisms "Consultant phrasing" and "McKinsey-adjacent structure".
+extends: existence
+message: "'%s' is consultant phrasing. Say what you mean."
+link: https://claudisms.ai/
+level: warning
+ignorecase: true
+tokens:
+  - 'pressure-test(?:s|ed|ing)?'
+  - 'right-siz(?:e|es|ed|ing)'
+  - 'north star'
+  - 'true north'
+  - 'strategic imperatives?'
+  - 'key takeaways?'
+  - '(?:two|three|four|five) things to know'
+tests:
+  - name: flags consultant phrasing
+    input: Our north star is to pressure-test the key takeaways.
+    contains: ["'north star'", "'pressure-test'", "'key takeaways'"]
+  - name: leaves plain goals alone
+    input: Our goal is to cut build time in half.
+    want: ''

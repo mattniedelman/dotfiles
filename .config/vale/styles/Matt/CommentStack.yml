@@ -1,0 +1,21 @@
+# The LinkedIn slop stack from https://tej.as/blog/please-stop-the-slop: a compliment
+# about one detail, a researched-sounding number, "One thing I'm missing", a neat question.
+extends: existence
+message: "'%s' is part of the generated-comment stack. Say what you actually think."
+link: https://tej.as/blog/please-stop-the-slop
+level: warning
+ignorecase: true
+tokens:
+  - 'great (?:write-up|writeup|post|article|breakdown|thread|piece|read|summary)'
+  - 'is the (?:number|part|metric|thing|one|bit) I[''\x{2019}]?d (?:test|check|watch|look at|start with|dig into|question) first'
+  - 'one thing I[''\x{2019}]?m (?:missing|curious about|still wondering about)'
+  - 'curious (?:to hear|what you think|how you(?:[''\x{2019}]d| would)?)'
+  - 'would love to hear (?:your|more|how)'
+tests:
+  - name: flags the post's examples
+    input: |
+      Great write-up, especially the tokenizer test. The 44% rate is the number I'd test first. One thing I'm missing: compounds.
+    contains: ["'Great write-up'", "'is the number I'd test first'", "'One thing I'm missing'"]
+  - name: leaves a specific reply alone
+    input: The tokenizer test failed for me on compound nouns; here is the input.
+    want: ''

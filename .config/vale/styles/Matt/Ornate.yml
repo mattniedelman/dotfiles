@@ -1,0 +1,22 @@
+# tropes.fyi "Tapestry and Landscape" and "Delve and friends"; Wikipedia Signs of AI
+# writing. (delve, landscape, leverage, robust, harness are in Claudisms.)
+extends: existence
+message: "'%s' is ornate AI vocabulary. Use the plain word."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - 'tapestry'
+  - 'synerg(?:y|ies)'
+  - 'utili[sz](?:e|es|ed|ing|ation)'
+  - 'streamlin(?:e|es|ed|ing)'
+  - 'certainly'
+  - 'ever-evolving'
+  - 'rich (?:history|heritage|tradition)'
+tests:
+  - name: flags ornate words
+    input: The rich tapestry of tools lets us utilize synergy.
+    contains: ["'tapestry'", "'utilize'", "'synergy'"]
+  - name: leaves plain words alone
+    input: The tools work together.
+    want: ''

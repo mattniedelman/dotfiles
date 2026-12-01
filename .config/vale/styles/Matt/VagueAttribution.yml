@@ -1,0 +1,15 @@
+# tropes.fyi "Vague attributions": unnamed authorities. Name and link the source.
+extends: existence
+message: "'%s' cites nobody. Name the source and link it."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - '(?:experts|observers|critics|analysts|commentators|industry reports|several (?:publications|sources|reports)|many (?:people|experts|developers)|studies|research) (?:argue|argues|say|says|suggest|suggests|believe|note|notes|agree|show|shows|have (?:cited|noted|argued|shown|found))'
+tests:
+  - name: flags an unnamed authority
+    input: Experts argue that this approach has drawbacks.
+    contains: Matt.VagueAttribution
+  - name: leaves a named source alone
+    input: The METR study found a 19% slowdown.
+    want: ''

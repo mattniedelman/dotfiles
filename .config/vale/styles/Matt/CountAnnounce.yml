@@ -1,0 +1,18 @@
+# tropes.fyi "Compulsive counting" and Claudisms "Announcing the structure before
+# delivering it": stating how many points are coming instead of making them.
+extends: existence
+message: "'%s' counts the points before making them. Just make them."
+link: https://tropes.fyi/tropes-md
+level: suggestion
+ignorecase: true
+scope: sentence
+tokens:
+  - '^(?:two|three|four|five|six) (?:things|reasons|constraints|points|ideas|changes|problems|questions|takeaways|lessons|factors|options|ways|continuations) (?:shape|matter|stand out|are worth|worth|to know|drive|explain|define|we wish)'
+  - 'I[''\x{2019}]m going to (?:make|cover|walk through|explain) (?:two|three|four|five|a few)'
+tests:
+  - name: flags a counted opener
+    input: Two constraints shape the design. The first is cost.
+    contains: Matt.CountAnnounce
+  - name: leaves a counted fact alone
+    input: The design has two constraints, cost and latency.
+    want: ''

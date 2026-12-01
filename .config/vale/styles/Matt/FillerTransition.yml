@@ -1,0 +1,17 @@
+# tropes.fyi "It's worth noting": filler openers that connect nothing.
+# ("It's worth noting that" itself is in Claudisms.Phrases.)
+extends: existence
+message: "'%s' is a filler transition. Start with the point."
+link: https://tropes.fyi/tropes-md
+level: warning
+nonword: true
+tokens:
+  - '(?i)\bit bears (?:mentioning|repeating|noting)\b'
+  - '(?:^|(?<=[.!?]\s))(?:Importantly|Interestingly|Notably|Crucially|Ultimately|Essentially|Fundamentally|Basically),'
+tests:
+  - name: flags a sentence-initial filler
+    input: The test passed. Interestingly, it ran twice.
+    contains: Matt.FillerTransition
+  - name: leaves an inline adverb alone
+    input: It ran twice, which is notably slower.
+    want: ''

@@ -1,0 +1,13 @@
+extends: existence
+message: "Use ASCII punctuation instead of '%s' (--, straight quotes, ...)."
+level: error
+nonword: true
+tokens:
+  - '[\x{2013}\x{2014}\x{2018}\x{2019}\x{201C}\x{201D}\x{2026}]'
+tests:
+  - name: flags typographic punctuation
+    input: "A dash \u2014 and \u201Cquotes\u201D and an ellipsis\u2026"
+    contains: ["'\u2014'", "'\u201C'", "'\u2026'"]
+  - name: leaves ASCII alone
+    input: 'Use -- and "straight" quotes, then ...'
+    want: ''

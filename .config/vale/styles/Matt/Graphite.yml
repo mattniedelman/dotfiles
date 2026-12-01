@@ -1,0 +1,20 @@
+# Phrases Graphite measured Claude Opus 5.5 using 32-116x as often as people, cited in
+# https://tej.as/blog/please-stop-the-slop ("this matters" is in Claudisms.Phrases).
+extends: existence
+message: "'%s' is a phrase models use far more often than people. Say it plainly."
+link: https://graphite.io/five-percent/research/ai-tells-opus-5-5-update
+level: warning
+ignorecase: true
+tokens:
+  - 'why (?:[\w-]+ ){1,3}matters'
+  - 'is more than (?:a|an|just a|just an|merely a) [^,.;:!?]{1,40}[,;:]\s*it(?:[''\x{2019}]s| is)'
+  - 'looking ahead,? the'
+  - 'rather than simply'
+tests:
+  - name: flags each phrase
+    input: |
+      Here is why the tokenizer matters. It is more than a toy, it is a platform. Looking ahead, the plan holds. Rather than simply copying, it adapts.
+    contains: ["'why the tokenizer matters'", "'is more than a toy, it is'", "'Looking ahead, the'", "'Rather than simply'"]
+  - name: leaves plain prose alone
+    input: The tokenizer splits compound nouns. Next quarter we add Danish.
+    want: ''

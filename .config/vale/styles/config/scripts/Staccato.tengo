@@ -1,0 +1,25 @@
+// Flags 4+ consecutive sentences of 5 words or fewer in one paragraph.
+// Claudisms "Stacked staccato sentences"; tropes.fyi "Short punchy fragments".
+text := import("text")
+
+matches := []
+run := []
+min_run := 4
+max_words := 5
+
+flush := func() {
+    if len(run) >= min_run {
+        matches = append(matches, {begin: run[0].begin, end: run[len(run) - 1].end})
+    }
+    run = []
+}
+
+for m in text.re_find(`[^.!?]+[.!?]+`, scope, -1) {
+    s := m[0]
+    if len(text.fields(s.text)) <= max_words {
+        run = append(run, s)
+    } else {
+        flush()
+    }
+}
+flush()

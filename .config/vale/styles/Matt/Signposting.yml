@@ -1,0 +1,18 @@
+# Claudisms "Signposting transitions" and tropes.fyi "Let's break this down" / "Fractal summaries".
+extends: existence
+message: "'%s' narrates the structure. Move on without announcing it."
+link: https://claudisms.ai/
+level: warning
+ignorecase: true
+tokens:
+  - 'let[''\x{2019}]s (?:unpack|explore|dig in|dig into|take a (?:closer |deeper )?look at)'
+  - 'now let[''\x{2019}]s (?:turn|move|look) (?:to|at)'
+  - 'moving on to'
+  - 'in this (?:section|post|article|piece|PR|document), (?:we|I)[''\x{2019}]?(?:ll| will)'
+tests:
+  - name: flags signposting
+    input: Now let's turn to the cache. Let's unpack what this means.
+    contains: ["'Now let's turn to'", "'Let's unpack'"]
+  - name: leaves instructions alone
+    input: Run the migration, then restart the service.
+    want: ''

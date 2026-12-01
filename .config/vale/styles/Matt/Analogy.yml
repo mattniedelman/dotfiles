@@ -1,0 +1,18 @@
+# tropes.fyi "Think of it as..." and "Imagine a world where...".
+extends: existence
+message: "'%s' reaches for an analogy. Explain the thing directly."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - 'think of (?:it|this|that|them) (?:as|like)'
+  - 'imagine (?:it|this|that) as'
+  - 'imagine a world (?:where|in which)'
+  - 'it[''\x{2019}]s like an? [\w-]+(?: [\w-]+)? for (?:your|data|the)'
+tests:
+  - name: flags an analogy opener
+    input: Think of it like a highway system for data.
+    contains: Matt.Analogy
+  - name: leaves a comparison alone
+    input: It works like the old cache, minus the TTL.
+    want: ''

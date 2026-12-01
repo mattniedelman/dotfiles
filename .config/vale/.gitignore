@@ -1,0 +1,4 @@
+# Installed by `vale sync` from the pinned Packages in .vale.ini.
+styles/Google/
+styles/proselint/
+native/

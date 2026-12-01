@@ -1,0 +1,16 @@
+# tropes.fyi "Where / What / Why Headers". A bare one-word heading ("## Why") is fine.
+extends: existence
+message: "'%s' is a Wh-word heading. Name the section by its subject."
+link: https://tropes.fyi/tropes-md
+level: suggestion
+scope: heading
+nonword: true
+tokens:
+  - '^(?:What|Where|Why|How|When|Who)\s+\S+(?:\s+\S+)+'
+tests:
+  - name: flags a Wh-clause heading
+    input: '## What we do differently'
+    contains: Matt.Headings
+  - name: allows a one-word heading
+    input: '## Why'
+    want: ''

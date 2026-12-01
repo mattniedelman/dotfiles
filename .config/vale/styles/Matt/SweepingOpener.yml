@@ -1,0 +1,22 @@
+# Claudisms "Sweeping contextual opener" ("In today's rapidly evolving X...").
+extends: existence
+message: "'%s' is a sweeping opener. Start with the specific point."
+link: https://claudisms.ai/
+level: warning
+ignorecase: true
+tokens:
+  - 'in today[''\x{2019}]s (?:rapidly |fast-|ever-)?(?:evolving|changing|paced|moving|digital|modern|world)'
+  - 'in (?:an|the) (?:era|age) of'
+  - 'in an increasingly'
+  - 'despite (?:these|its|their|the|some|all) (?:[\w-]+ )?challenges'
+  - 'faces? (?:several |many |some |significant |numerous )?challenges'
+tests:
+  - name: flags a sweeping opener
+    input: In today's rapidly evolving landscape, teams ship faster.
+    contains: Matt.SweepingOpener
+  - name: flags the despite-challenges formula
+    input: Despite these challenges, the project continues to thrive.
+    contains: Matt.SweepingOpener
+  - name: leaves a dated fact alone
+    input: Since March, the team ships twice a week.
+    want: ''

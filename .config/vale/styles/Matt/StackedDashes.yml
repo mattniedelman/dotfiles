@@ -1,0 +1,17 @@
+# Claudisms "Stacked dashes in a single sentence": more than one dashed aside.
+# Matt.Ascii forces "--", so this watches for "--" overuse instead.
+extends: existence
+message: "More than one dashed aside in one sentence. Split it or use commas."
+link: https://claudisms.ai/
+level: warning
+scope: sentence
+nonword: true
+raw:
+  - '\s--\s(?:[^.!?]*?\s--\s){2,}'
+tests:
+  - name: flags three dashes in a sentence
+    input: The fix -- a small one -- landed today -- finally.
+    contains: Matt.StackedDashes
+  - name: allows one aside
+    input: The fix -- a small one -- landed today.
+    want: ''

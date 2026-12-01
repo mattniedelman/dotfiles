@@ -1,0 +1,34 @@
+// Flags 3+ consecutive sentences in one paragraph that open with the same two words.
+// tropes.fyi "Anaphora abuse" ("They assume... They assume... They assume...").
+text := import("text")
+
+matches := []
+run := []
+last := ""
+min_run := 3
+
+opener := func(s) {
+    words := text.fields(text.to_lower(s))
+    if len(words) < 2 { return "" }
+    return words[0] + " " + words[1]
+}
+
+flush := func() {
+    if len(run) >= min_run {
+        matches = append(matches, {begin: run[0].begin, end: run[len(run) - 1].end})
+    }
+    run = []
+}
+
+for m in text.re_find(`[^.!?]+[.!?]+`, scope, -1) {
+    s := m[0]
+    o := opener(s.text)
+    if o != "" && o == last {
+        run = append(run, s)
+    } else {
+        flush()
+        run = [s]
+    }
+    last = o
+}
+flush()

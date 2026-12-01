@@ -1,0 +1,19 @@
+Anthropic
+AWS
+Basic Memory
+Beads
+Claude
+Codex
+GitHub
+GitHub Actions
+Harbor
+Hindsight
+Imprivata
+LiteLLM
+OpenAI
+Pi
+Ralph
+Skillshare
+Vale
+Worktrunk
+Zeroshot

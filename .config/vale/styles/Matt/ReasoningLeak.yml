@@ -1,0 +1,20 @@
+# tropes.fyi "Reasoning leak" and Claudisms "False-modest asides": narrating the
+# writer's own care instead of just writing carefully.
+extends: existence
+message: "'%s' narrates the writer's intent. Cut it and say the thing."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - 'I want to be (?:exact|precise|clear|careful|honest|explicit|upfront) (?:about|here|that)'
+  - '(?:worth|important) (?:being|to be) (?:precise|exact|clear|careful) about'
+  - 'I should be clear that'
+  - 'let me be (?:clear|precise|honest|explicit|upfront)'
+  - 'with (?:appropriate|the usual|all the usual) caveats'
+tests:
+  - name: flags a reasoning leak
+    input: I want to be exact about my own role here.
+    contains: Matt.ReasoningLeak
+  - name: leaves a plain statement alone
+    input: I wrote the migration; Sam reviewed it.
+    want: ''
