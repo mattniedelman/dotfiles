@@ -12,7 +12,10 @@ const src = JSON.parse(readFileSync(join(root, "sources/claudisms.json"), "utf8"
 const out = join(root, "styles/Claudisms");
 
 // Entries covered elsewhere (Matt.Ascii, other Matt rules) or not a literal phrase.
-const SKIP_IDS = new Set(["em-dashes", "emojis"]);
+// The two shape entries quote fragments that can never match prose; Matt.CrownCloser and
+// Matt.Formatting cover those shapes.
+const SKIP_IDS = new Set(["em-dashes", "emojis",
+  "ending-with-a-one-liner-close-that-restates-t", "bold-term-explanation-sentence-list-format"]);
 // Entries whose phrases have a common literal meaning in technical writing:
 // report as suggestions so the agent checks the sense instead of being blocked.
 const SUGGEST_IDS = new Set([
@@ -22,6 +25,20 @@ const SUGGEST_IDS = new Set([
   "a-question-we-thought-was-settled", "rides-along", "hands", "lean-into",
   "harness", // "eval harness" and "test harness" are everyday nouns in Matt's work
 ]);
+// Phrases that are usually tells but have common literal uses ("coming back to the cache
+// question later", "the worker doing the work"): warn instead of block. Their entries'
+// other phrases ("I keep coming back to") stay errors.
+const LIKELY_ALIASES = new Set([
+  "coming back to", "doing the work", "sit with", "sitting with", "arriving at",
+  "the tell", "the tell is", "reaching", "reach for", "reaches for", "reaching for",
+  "the only thing that changed", "the only thing that happened", "the only thing that mattered",
+  "and nobody has", "nobody has revisited", "nobody has figured", "nobody has looked",
+  "nobody is doing", "nobody does this", "and no one has", "no one has revisited",
+  "bumped into", "the point is", "the engine", "honestly",
+  "earns its keep", "earn its keep", "earning its keep",
+]);
+// Vocabulary with a literal technical sense (the _ character, a UI instruction).
+const SENSE_VOCAB = new Set(["underscore", "navigate"]);
 // Words Matt uses in his own voice; never flag them.
 const KEEP = new Set([]);
 
@@ -33,7 +50,7 @@ const toRegex = (a) =>
     .replace(/'/g, "['\\x{2019}]")
     .replace(/\s+/g, "\\s+");
 
-const levels = { error: [], warning: [], suggestion: [] };
+const levels = { error: [], likely: [], warning: [], suggestion: [] };
 const skipped = [];
 for (const t of src.terms) {
   if (SKIP_IDS.has(t.id)) { skipped.push(`${t.id} (covered elsewhere)`); continue; }
@@ -50,12 +67,16 @@ for (const t of src.terms) {
   for (const a of aliases) {
     if (KEEP.has(a.toLowerCase())) continue;
     if (isPlaceholder(a)) { skipped.push(`${t.id}: "${a}" (placeholder)`); continue; }
-    levels[level].push({ alias: a, id: t.id });
+    const key = a.toLowerCase();
+    const tier = level === "error" && LIKELY_ALIASES.has(key) ? "likely"
+      : level === "warning" && SENSE_VOCAB.has(key) ? "suggestion" : level;
+    levels[tier].push({ alias: a, id: t.id });
   }
 }
 
+// `seen` spans tiers, so a phrase listed by two entries is reported once, at the higher tier.
+const seen = new Set();
 const dedupe = (list) => {
-  const seen = new Set();
   return list.filter(({ alias }) => !seen.has(alias.toLowerCase()) && seen.add(alias.toLowerCase()))
     .sort((x, y) => y.alias.length - x.alias.length); // longest first so the fullest phrase is reported
 };
@@ -69,21 +90,33 @@ const rule = (name, level, message, list) => {
     `level: ${level}`,
     "ignorecase: true",
     "tokens:",
-    ...list.map(({ alias }) => `  - ${yq(toRegex(alias))}`),
+    ...list.map(({ alias, regex }) => `  - ${yq(regex ?? toRegex(alias))}`),
   ];
   writeFileSync(join(out, `${name}.yml`), lines.join("\n") + "\n");
 };
 
 const errors = dedupe(levels.error);
+// A Likely phrase inside an error phrase ("coming back to" in "I keep coming back to") would
+// report the same words twice, so guard it with lookarounds for each containing error phrase.
+const likely = dedupe(levels.likely).map((l) => {
+  const key = l.alias.toLowerCase();
+  const guards = errors.map(({ alias }) => alias.toLowerCase()).filter((e) => e !== key && e.includes(key))
+    .map((e) => { const i = e.indexOf(key); return [e.slice(0, i), e.slice(i + key.length)]; });
+  const before = guards.filter(([pre]) => pre).map(([pre]) => `(?<!${toRegex(pre)})`).join("");
+  const after = guards.filter(([, post]) => post).map(([, post]) => `(?!${toRegex(post)})`).join("");
+  return { ...l, regex: before + toRegex(l.alias) + after };
+});
 const warnings = dedupe(levels.warning);
 const suggestions = dedupe(levels.suggestion);
 rule("Phrases", "error", "Claudism '%s'. Say the plain thing instead (see claudisms.ai).", errors);
+rule("Likely", "warning", "'%s' is usually a Claudism. Keep it only if it is literal (see claudisms.ai).", likely);
 rule("Vocabulary", "warning", "'%s' is stock AI vocabulary (claudisms.ai). Use the plain word.", warnings);
 rule("Senses", "suggestion", "'%s' is a Claudism when used as a metaphor or filler. Keep it only if it is literal.", suggestions);
 
 // One positive case per phrase so a phrase that stops matching fails `vale test`.
 const cases = [
   ...errors.map(({ alias, id }) => ({ alias, id, rule: "Phrases" })),
+  ...likely.map(({ alias, id }) => ({ alias, id, rule: "Likely" })),
   ...warnings.map(({ alias, id }) => ({ alias, id, rule: "Vocabulary" })),
   ...suggestions.map(({ alias, id }) => ({ alias, id, rule: "Senses" })),
 ].map(({ alias, id, rule: r }, i) => [
@@ -96,5 +129,5 @@ const cases = [
 writeFileSync(join(out, "Claudisms.test.yml"),
   `# Generated by scripts/build-claudisms.mjs. Do not edit.\n${cases.join("\n\n")}\n`);
 
-console.log(`errors: ${errors.length}, warnings: ${warnings.length}, suggestions: ${suggestions.length}, skipped: ${skipped.length}`);
+console.log(`errors: ${errors.length}, likely: ${likely.length}, warnings: ${warnings.length}, suggestions: ${suggestions.length}, skipped: ${skipped.length}`);
 for (const s of skipped) console.log(`  skipped ${s}`);
