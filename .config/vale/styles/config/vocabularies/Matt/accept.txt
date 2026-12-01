@@ -1,5 +1,5 @@
-Anthropic
 AWS
+Anthropic
 Basic Memory
 Beads
 Claude
@@ -10,6 +10,7 @@ Harbor
 Hindsight
 Imprivata
 LiteLLM
+Microsoft
 OpenAI
 Pi
 Ralph
