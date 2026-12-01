@@ -15,11 +15,14 @@ tokens:
   - '\b(?:chef[''\x{2019}]s kiss|checks notes|mic drop|takes a deep breath|nervous laughter)\b'
   - '\bas any (?:[\w-]+ ){0,2}(?:engineer|developer|expert|designer|architect|founder|scientist)s? (?:will|can|would) tell you\b'
   - '(?:^|(?<=[.!?]\s))As (?:you|we) (?:all )?(?:know|may know|might know|probably know)\b'
-  - '\bthis (?:document|post|article|section|guide|note) (?:explains|describes|covers|will (?:explain|walk|show|cover))\b'
+  - '\bthis (?:document|post|article|section|guide|note) (?:explains|describes|covers|outlines|walks (?:you )?through|goes over|will (?:explain|walk|show|cover|outline|go over))\b'
   - '(?:^|(?<=[.!?]\s))Some (?:might|may|would|will) (?:say|argue|object)\b'
   - '\bthe truth is(?: simple)?:'
   - '\bI don[''\x{2019}]t mean (?:any of )?(?:this|that) as\b'
 tests:
+  - name: flags a section announcing its walkthrough
+    input: This section walks through the rollout plan.
+    contains: Matt.Performed
   - name: flags performed insight on any subject
     input: The cache is not nothing.
     contains: Matt.Performed

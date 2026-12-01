@@ -11,7 +11,20 @@ tokens:
   - 'I should be clear that'
   - 'let me be (?:clear|precise|honest|explicit|upfront)'
   - 'with (?:appropriate|the usual|all the usual) caveats'
+  # Narrated next steps (writing-whip "Reasoning leak"). "Let me know" is not matched.
+  - 'let me (?:check|look|start|first|verify|confirm|dig|investigate|examine|take a look|walk through)'
+  - '(?:first|next|now),? I(?:[''\x{2019}]ll| will) (?:check|look|start|verify|confirm|read|run|walk through)'
+  - 'I[''\x{2019}]?m going to (?:check|look at|start by|walk through|verify|confirm)'
 tests:
+  - name: flags narrated next steps
+    input: Let me check the config first, then I will update the cache.
+    contains: Matt.ReasoningLeak
+  - name: flags an announced next step
+    input: Next, I'll verify the cache size.
+    contains: Matt.ReasoningLeak
+  - name: leaves let me know alone
+    input: Let me know if the cache size looks wrong.
+    want: ''
   - name: flags a reasoning leak
     input: I want to be exact about my own role here.
     contains: Matt.ReasoningLeak
