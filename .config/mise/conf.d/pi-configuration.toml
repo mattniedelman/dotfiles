@@ -2,8 +2,11 @@
 # Runtime state and credentials remain outside mise-managed dotfiles.
 
 [dotfiles]
-"~/.pi/agent/AGENTS.md" = { mode = "symlink", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/config/AGENTS.md" }
-"~/.pi/agent/settings.json" = { mode = "symlink", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/config/settings.json" }
+"~/.pi/agent/AGENTS.md" = { mode = "symlink", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/herdsman/AGENTS.md" }
+"~/.pi/agent/settings.json" = { mode = "symlink", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/herdsman/settings.json" }
 "~/.pi/agent/mcp.json" = { mode = "symlink", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/config/mcp.json" }
 "~/.pi/agent/keybindings.json" = { mode = "symlink", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/keybindings.json" }
-"~/.pi/agent/agents" = { mode = "symlink-each", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/agents" }
+"~/.pi/agent/agents" = { mode = "symlink-each", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/herdsman/agents" }
+"~/.pi/agent/coordinators" = { mode = "symlink-each", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/herdsman/coordinators" }
+"~/.pi/agent/policies" = { mode = "symlink-each", source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/herdsman/policies" }
+"~/.pi/agent/pi-herdsman/config.json/approved" = { source = "/home/matt-niedelman/.local/share/pi-extensions/pi-config-v1/herdsman/pi-herdsman/config.json", merge = true, permissions = "0600" }
