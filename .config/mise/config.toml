@@ -185,6 +185,9 @@ goss = "latest"
 "npm:@the-open-engine-company/zeroshot" = "latest"
 vale = "latest"
 "npm:skills" = "latest"
+dagger = "latest"
+
+"github:backnotprop/plannotator" = { version = "0.29.15", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator" }
 
 [env]
 HK_MISE = "1"
