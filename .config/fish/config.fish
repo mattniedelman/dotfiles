@@ -122,3 +122,4 @@ set -l spark_comp ~/.config/fish/completions/sparkrun.fish
 if command -q sparkrun; and test (command -v sparkrun) -nt $spark_comp
     _SPARKRUN_COMPLETE=fish_source sparkrun >$spark_comp 2>/dev/null
 end
+fish_add_path "/home/matt-niedelman/.codeaf/bin" # codeaf installer
