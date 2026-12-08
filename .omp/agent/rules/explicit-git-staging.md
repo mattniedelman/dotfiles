@@ -1,9 +1,8 @@
 ---
 name: explicit-git-staging
-# Draft only: this directory is outside native rules discovery.
 description: Stage named paths so unrelated working-tree changes are not committed.
 scope: bash
-condition: '\bgit\s+add\s+(?:[^\n;&|]*\s)?(?:-A(?:\s|$)|--all(?:\s|$)|\.(?:\s|$))'
+condition: '\bgit[ \t]+add[ \t]+(?:(?:(?!\\n)[^\n;&|])*[ \t])?(?:-A|--all|\.)(?=\s|$|\\?[\x22\x27]|\\n)'
 interruptMode: never
 ---
 
