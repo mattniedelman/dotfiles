@@ -14,6 +14,17 @@ def main():
     cases = [
         (rules / "no-broad-search.md", "rg needle /", True),
         (rules / "no-broad-search.md", "rg needle ./src", False),
+        (rules / "no-broad-search.md", 'rg needle "/"', True),
+        (rules / "no-broad-search.md", "rg needle / -n", True),
+        (rules / "no-broad-search.md", "rg needle /;echo complete", True),
+        (rules / "no-broad-search.md", "rg needle /|head", True),
+        (rules / "no-broad-search.md", "rg needle /\necho complete", True),
+        (rules / "no-broad-search.md", "rg needle /tmp/x", False),
+        (rules / "no-broad-search.md", "rg needle ./src\necho /", False),
+        (rules / "no-broad-search.md", "rg needle ./src; echo /", False),
+        (rules / "no-broad-search.md", "rg needle ~", True),
+        (rules / "no-broad-search.md", "rg needle $HOME", True),
+        (rules / "no-broad-search.md", "printf '%s\\n' rg needle /", True),
         (rules / "no-sleep-to-wait.md", "sleep 5", True),
         (rules / "no-sleep-to-wait.md", "gh run watch 123 --exit-status", False),
         (rules / "explicit-git-staging.md", "git add .", True),
@@ -39,9 +50,7 @@ def main():
     ]
     count = 0
     for rule, snippet, positive in cases:
-        inputs = [snippet]
-        if rule.name != "no-broad-search.md":
-            inputs.append(json.dumps({"command": snippet, "timeout": 5}, separators=(",", ":")))
+        inputs = [snippet, json.dumps({"command": snippet, "timeout": 5}, separators=(",", ":"))]
         for value in inputs:
             for tool in ["bash", "read"]:
                 completed = subprocess.run(
