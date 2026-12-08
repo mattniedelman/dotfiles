@@ -11,9 +11,9 @@ interruptMode: never
 # Keep credential values out of output
 
 Report presence, key names, status, or an explicitly approved non-secret field
-allowlist. Do not print complete credential files or environments. A pipe to a
-redactor is not sufficient when unknown fields can contain credentials.
+allowlist. Don't print complete credential files or environments. A pipe to a
+redactor isn't sufficient when unknown fields can contain credentials.
 
-This reminder intentionally matches only obvious shell dumps. It does not inspect
+This reminder intentionally matches only obvious shell dumps. It doesn't inspect
 Python/JavaScript programs, arbitrary command substitutions, or binary content.
-A negative match is not evidence that output is safe.
+A negative match isn't evidence that output is safe.
