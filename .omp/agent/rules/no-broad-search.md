@@ -1,0 +1,1 @@
+no-broad-search/RULE.md
