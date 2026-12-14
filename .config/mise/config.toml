@@ -57,11 +57,9 @@ opa = "latest"
 betterleaks = "latest"
 "github:EmbarkStudios/cargo-deny" = "latest"
 "pipx:prowler" = "latest"
-checkov = "latest"  # IaC security scanner
 gitleaks = "latest"
 grype = "latest"
 pinact = "latest"
-opengrep = "latest"
 syft = "latest"
 trivy = "latest"
 trufflehog = "latest"
@@ -187,7 +185,10 @@ vale = "latest"
 "npm:skills" = "latest"
 dagger = "latest"
 
-"github:backnotprop/plannotator" = { version = "0.29.15", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator" }
+"github:backnotprop/plannotator" = { version = "0.29.31", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator" }
+"github:smarzban/tsk" = "latest"
+"github:opengrep/opengrep" = "latest"
+"github:plannotator/plannotator-tui" = "latest"
 
 [env]
 HK_MISE = "1"
