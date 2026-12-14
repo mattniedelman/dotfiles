@@ -1,0 +1,113 @@
+# American spelling rule: flags British spellings and suggests the American form.
+# British spellings that should be American, one explicit key per form (no captures).
+# Path and URL guards are heuristics, not proof: a word after "/" or "@" is skipped
+# as a likely path or domain part, and a word before "/" or ".<letter>" is skipped as
+# a likely directory or file name. Not every word after "." is a path.
+# "labour" followed by whitespace and exact-case "Party" is exempt.
+# "fibre" followed by whitespace and exact-case "Channel" is exempt.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: warning
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  '(?<![/.@])colour(?![/]|\.\w)': color
+  '(?<![/.@])colours(?![/]|\.\w)': colors
+  '(?<![/.@])coloured(?![/]|\.\w)': colored
+  '(?<![/.@])colouring(?![/]|\.\w)': coloring
+  '(?<![/.@])behaviour(?![/]|\.\w)': behavior
+  '(?<![/.@])behaviours(?![/]|\.\w)': behaviors
+  '(?<![/.@])behavioural(?![/]|\.\w)': behavioral
+  '(?<![/.@])centre(?![/]|\.\w)': center
+  '(?<![/.@])centres(?![/]|\.\w)': centers
+  '(?<![/.@])centred(?![/]|\.\w)': centered
+  '(?<![/.@])analyse(?![/]|\.\w)': analyze
+  '(?<![/.@])analysed(?![/]|\.\w)': analyzed
+  '(?<![/.@])analysing(?![/]|\.\w)': analyzing
+  '(?<![/.@])optimise(?![/]|\.\w)': optimize
+  '(?<![/.@])optimised(?![/]|\.\w)': optimized
+  '(?<![/.@])optimises(?![/]|\.\w)': optimizes
+  '(?<![/.@])optimising(?![/]|\.\w)': optimizing
+  '(?<![/.@])organise(?![/]|\.\w)': organize
+  '(?<![/.@])organised(?![/]|\.\w)': organized
+  '(?<![/.@])organises(?![/]|\.\w)': organizes
+  '(?<![/.@])organising(?![/]|\.\w)': organizing
+  '(?<![/.@])labelled(?![/]|\.\w)': labeled
+  '(?<![/.@])labelling(?![/]|\.\w)': labeling
+  '(?<![/.@])modelled(?![/]|\.\w)': modeled
+  '(?<![/.@])modelling(?![/]|\.\w)': modeling
+  '(?<![/.@])labour(?![/]|\.\w)(?!\s+(?-i:Party)\b)': labor
+  '(?<![/.@])labours(?![/]|\.\w)': labors
+  '(?<![/.@])laboured(?![/]|\.\w)': labored
+  '(?<![/.@])labouring(?![/]|\.\w)': laboring
+  '(?<![/.@])favour(?![/]|\.\w)': favor
+  '(?<![/.@])favours(?![/]|\.\w)': favors
+  '(?<![/.@])favoured(?![/]|\.\w)': favored
+  '(?<![/.@])favouring(?![/]|\.\w)': favoring
+  '(?<![/.@])favourite(?![/]|\.\w)': favorite
+  '(?<![/.@])favourites(?![/]|\.\w)': favorites
+  '(?<![/.@])flavour(?![/]|\.\w)': flavor
+  '(?<![/.@])flavours(?![/]|\.\w)': flavors
+  '(?<![/.@])flavoured(?![/]|\.\w)': flavored
+  '(?<![/.@])flavouring(?![/]|\.\w)': flavoring
+  '(?<![/.@])honour(?![/]|\.\w)': honor
+  '(?<![/.@])honours(?![/]|\.\w)': honors
+  '(?<![/.@])honoured(?![/]|\.\w)': honored
+  '(?<![/.@])honouring(?![/]|\.\w)': honoring
+  '(?<![/.@])humour(?![/]|\.\w)': humor
+  '(?<![/.@])humours(?![/]|\.\w)': humors
+  '(?<![/.@])humoured(?![/]|\.\w)': humored
+  '(?<![/.@])humouring(?![/]|\.\w)': humoring
+  '(?<![/.@])neighbour(?![/]|\.\w)': neighbor
+  '(?<![/.@])neighbours(?![/]|\.\w)': neighbors
+  '(?<![/.@])odour(?![/]|\.\w)': odor
+  '(?<![/.@])odours(?![/]|\.\w)': odors
+  '(?<![/.@])rumour(?![/]|\.\w)': rumor
+  '(?<![/.@])rumours(?![/]|\.\w)': rumors
+  '(?<![/.@])fibre(?![/]|\.\w)(?!\s+(?-i:Channel)\b)': fiber
+  '(?<![/.@])fibres(?![/]|\.\w)': fibers
+  '(?<![/.@])litre(?![/]|\.\w)': liter
+  '(?<![/.@])litres(?![/]|\.\w)': liters
+  '(?<![/.@])metre(?![/]|\.\w)': meter
+  '(?<![/.@])metres(?![/]|\.\w)': meters
+  '(?<![/.@])centring(?![/]|\.\w)': centering
+  '(?<![/.@])defence(?![/]|\.\w)': defense
+  '(?<![/.@])defences(?![/]|\.\w)': defenses
+  '(?<![/.@])offence(?![/]|\.\w)': offense
+  '(?<![/.@])offences(?![/]|\.\w)': offenses
+  '(?<![/.@])licence(?![/]|\.\w)': license
+  '(?<![/.@])licences(?![/]|\.\w)': licenses
+  '(?<![/.@])practise(?![/]|\.\w)': practice
+  '(?<![/.@])practised(?![/]|\.\w)': practiced
+  '(?<![/.@])practises(?![/]|\.\w)': practices
+  '(?<![/.@])practising(?![/]|\.\w)': practicing
+  '(?<![/.@])realise(?![/]|\.\w)': realize
+  '(?<![/.@])realised(?![/]|\.\w)': realized
+  '(?<![/.@])realises(?![/]|\.\w)': realizes
+  '(?<![/.@])realising(?![/]|\.\w)': realizing
+  '(?<![/.@])recognise(?![/]|\.\w)': recognize
+  '(?<![/.@])recognised(?![/]|\.\w)': recognized
+  '(?<![/.@])recognises(?![/]|\.\w)': recognizes
+  '(?<![/.@])recognising(?![/]|\.\w)': recognizing
+  '(?<![/.@])normalise(?![/]|\.\w)': normalize
+  '(?<![/.@])normalised(?![/]|\.\w)': normalized
+  '(?<![/.@])normalises(?![/]|\.\w)': normalizes
+  '(?<![/.@])normalising(?![/]|\.\w)': normalizing
+  '(?<![/.@])initialise(?![/]|\.\w)': initialize
+  '(?<![/.@])initialised(?![/]|\.\w)': initialized
+  '(?<![/.@])initialises(?![/]|\.\w)': initializes
+  '(?<![/.@])initialising(?![/]|\.\w)': initializing
+  '(?<![/.@])organisation(?![/]|\.\w)': organization
+  '(?<![/.@])organisations(?![/]|\.\w)': organizations
+  '(?<![/.@])optimisation(?![/]|\.\w)': optimization
+  '(?<![/.@])optimisations(?![/]|\.\w)': optimizations
+  '(?<![/.@])travelled(?![/]|\.\w)': traveled
+  '(?<![/.@])travelling(?![/]|\.\w)': traveling
+  '(?<![/.@])cancelled(?![/]|\.\w)': canceled
+  '(?<![/.@])cancelling(?![/]|\.\w)': canceling
+  '(?<![/.@])enrolment(?![/]|\.\w)': enrollment
+  '(?<![/.@])enrolments(?![/]|\.\w)': enrollments
+  '(?<![/.@])fulfilment(?![/]|\.\w)': fulfillment
+  '(?<![/.@])fulfilments(?![/]|\.\w)': fulfillments

@@ -1,0 +1,495 @@
+# Positive tests for AmericanSpelling.yml: one case per swap key, plus capital preservation.
+- name: 'colour -> color'
+  rule: AmericanSpelling.yml
+  input: 'colour'
+  want: '1:1:Matt.AmericanSpelling:Use ''color'' instead of ''colour''.'
+
+- name: 'colours -> colors'
+  rule: AmericanSpelling.yml
+  input: 'colours'
+  want: '1:1:Matt.AmericanSpelling:Use ''colors'' instead of ''colours''.'
+
+- name: 'coloured -> colored'
+  rule: AmericanSpelling.yml
+  input: 'coloured'
+  want: '1:1:Matt.AmericanSpelling:Use ''colored'' instead of ''coloured''.'
+
+- name: 'colouring -> coloring'
+  rule: AmericanSpelling.yml
+  input: 'colouring'
+  want: '1:1:Matt.AmericanSpelling:Use ''coloring'' instead of ''colouring''.'
+
+- name: 'behaviour -> behavior'
+  rule: AmericanSpelling.yml
+  input: 'behaviour'
+  want: '1:1:Matt.AmericanSpelling:Use ''behavior'' instead of ''behaviour''.'
+
+- name: 'behaviours -> behaviors'
+  rule: AmericanSpelling.yml
+  input: 'behaviours'
+  want: '1:1:Matt.AmericanSpelling:Use ''behaviors'' instead of ''behaviours''.'
+
+- name: 'behavioural -> behavioral'
+  rule: AmericanSpelling.yml
+  input: 'behavioural'
+  want: '1:1:Matt.AmericanSpelling:Use ''behavioral'' instead of ''behavioural''.'
+
+- name: 'centre -> center'
+  rule: AmericanSpelling.yml
+  input: 'centre'
+  want: '1:1:Matt.AmericanSpelling:Use ''center'' instead of ''centre''.'
+
+- name: 'centres -> centers'
+  rule: AmericanSpelling.yml
+  input: 'centres'
+  want: '1:1:Matt.AmericanSpelling:Use ''centers'' instead of ''centres''.'
+
+- name: 'centred -> centered'
+  rule: AmericanSpelling.yml
+  input: 'centred'
+  want: '1:1:Matt.AmericanSpelling:Use ''centered'' instead of ''centred''.'
+
+- name: 'analyse -> analyze'
+  rule: AmericanSpelling.yml
+  input: 'analyse'
+  want: '1:1:Matt.AmericanSpelling:Use ''analyze'' instead of ''analyse''.'
+
+- name: 'analysed -> analyzed'
+  rule: AmericanSpelling.yml
+  input: 'analysed'
+  want: '1:1:Matt.AmericanSpelling:Use ''analyzed'' instead of ''analysed''.'
+
+- name: 'analysing -> analyzing'
+  rule: AmericanSpelling.yml
+  input: 'analysing'
+  want: '1:1:Matt.AmericanSpelling:Use ''analyzing'' instead of ''analysing''.'
+
+- name: 'optimise -> optimize'
+  rule: AmericanSpelling.yml
+  input: 'optimise'
+  want: '1:1:Matt.AmericanSpelling:Use ''optimize'' instead of ''optimise''.'
+
+- name: 'optimised -> optimized'
+  rule: AmericanSpelling.yml
+  input: 'optimised'
+  want: '1:1:Matt.AmericanSpelling:Use ''optimized'' instead of ''optimised''.'
+
+- name: 'optimises -> optimizes'
+  rule: AmericanSpelling.yml
+  input: 'optimises'
+  want: '1:1:Matt.AmericanSpelling:Use ''optimizes'' instead of ''optimises''.'
+
+- name: 'optimising -> optimizing'
+  rule: AmericanSpelling.yml
+  input: 'optimising'
+  want: '1:1:Matt.AmericanSpelling:Use ''optimizing'' instead of ''optimising''.'
+
+- name: 'organise -> organize'
+  rule: AmericanSpelling.yml
+  input: 'organise'
+  want: '1:1:Matt.AmericanSpelling:Use ''organize'' instead of ''organise''.'
+
+- name: 'organised -> organized'
+  rule: AmericanSpelling.yml
+  input: 'organised'
+  want: '1:1:Matt.AmericanSpelling:Use ''organized'' instead of ''organised''.'
+
+- name: 'organises -> organizes'
+  rule: AmericanSpelling.yml
+  input: 'organises'
+  want: '1:1:Matt.AmericanSpelling:Use ''organizes'' instead of ''organises''.'
+
+- name: 'organising -> organizing'
+  rule: AmericanSpelling.yml
+  input: 'organising'
+  want: '1:1:Matt.AmericanSpelling:Use ''organizing'' instead of ''organising''.'
+
+- name: 'labelled -> labeled'
+  rule: AmericanSpelling.yml
+  input: 'labelled'
+  want: '1:1:Matt.AmericanSpelling:Use ''labeled'' instead of ''labelled''.'
+
+- name: 'labelling -> labeling'
+  rule: AmericanSpelling.yml
+  input: 'labelling'
+  want: '1:1:Matt.AmericanSpelling:Use ''labeling'' instead of ''labelling''.'
+
+- name: 'modelled -> modeled'
+  rule: AmericanSpelling.yml
+  input: 'modelled'
+  want: '1:1:Matt.AmericanSpelling:Use ''modeled'' instead of ''modelled''.'
+
+- name: 'modelling -> modeling'
+  rule: AmericanSpelling.yml
+  input: 'modelling'
+  want: '1:1:Matt.AmericanSpelling:Use ''modeling'' instead of ''modelling''.'
+
+- name: 'labour -> labor'
+  rule: AmericanSpelling.yml
+  input: 'labour'
+  want: '1:1:Matt.AmericanSpelling:Use ''labor'' instead of ''labour''.'
+
+- name: 'labours -> labors'
+  rule: AmericanSpelling.yml
+  input: 'labours'
+  want: '1:1:Matt.AmericanSpelling:Use ''labors'' instead of ''labours''.'
+
+- name: 'laboured -> labored'
+  rule: AmericanSpelling.yml
+  input: 'laboured'
+  want: '1:1:Matt.AmericanSpelling:Use ''labored'' instead of ''laboured''.'
+
+- name: 'labouring -> laboring'
+  rule: AmericanSpelling.yml
+  input: 'labouring'
+  want: '1:1:Matt.AmericanSpelling:Use ''laboring'' instead of ''labouring''.'
+
+- name: 'favour -> favor'
+  rule: AmericanSpelling.yml
+  input: 'favour'
+  want: '1:1:Matt.AmericanSpelling:Use ''favor'' instead of ''favour''.'
+
+- name: 'favours -> favors'
+  rule: AmericanSpelling.yml
+  input: 'favours'
+  want: '1:1:Matt.AmericanSpelling:Use ''favors'' instead of ''favours''.'
+
+- name: 'favoured -> favored'
+  rule: AmericanSpelling.yml
+  input: 'favoured'
+  want: '1:1:Matt.AmericanSpelling:Use ''favored'' instead of ''favoured''.'
+
+- name: 'favouring -> favoring'
+  rule: AmericanSpelling.yml
+  input: 'favouring'
+  want: '1:1:Matt.AmericanSpelling:Use ''favoring'' instead of ''favouring''.'
+
+- name: 'favourite -> favorite'
+  rule: AmericanSpelling.yml
+  input: 'favourite'
+  want: '1:1:Matt.AmericanSpelling:Use ''favorite'' instead of ''favourite''.'
+
+- name: 'favourites -> favorites'
+  rule: AmericanSpelling.yml
+  input: 'favourites'
+  want: '1:1:Matt.AmericanSpelling:Use ''favorites'' instead of ''favourites''.'
+
+- name: 'flavour -> flavor'
+  rule: AmericanSpelling.yml
+  input: 'flavour'
+  want: '1:1:Matt.AmericanSpelling:Use ''flavor'' instead of ''flavour''.'
+
+- name: 'flavours -> flavors'
+  rule: AmericanSpelling.yml
+  input: 'flavours'
+  want: '1:1:Matt.AmericanSpelling:Use ''flavors'' instead of ''flavours''.'
+
+- name: 'flavoured -> flavored'
+  rule: AmericanSpelling.yml
+  input: 'flavoured'
+  want: '1:1:Matt.AmericanSpelling:Use ''flavored'' instead of ''flavoured''.'
+
+- name: 'flavouring -> flavoring'
+  rule: AmericanSpelling.yml
+  input: 'flavouring'
+  want: '1:1:Matt.AmericanSpelling:Use ''flavoring'' instead of ''flavouring''.'
+
+- name: 'honour -> honor'
+  rule: AmericanSpelling.yml
+  input: 'honour'
+  want: '1:1:Matt.AmericanSpelling:Use ''honor'' instead of ''honour''.'
+
+- name: 'honours -> honors'
+  rule: AmericanSpelling.yml
+  input: 'honours'
+  want: '1:1:Matt.AmericanSpelling:Use ''honors'' instead of ''honours''.'
+
+- name: 'honoured -> honored'
+  rule: AmericanSpelling.yml
+  input: 'honoured'
+  want: '1:1:Matt.AmericanSpelling:Use ''honored'' instead of ''honoured''.'
+
+- name: 'honouring -> honoring'
+  rule: AmericanSpelling.yml
+  input: 'honouring'
+  want: '1:1:Matt.AmericanSpelling:Use ''honoring'' instead of ''honouring''.'
+
+- name: 'humour -> humor'
+  rule: AmericanSpelling.yml
+  input: 'humour'
+  want: '1:1:Matt.AmericanSpelling:Use ''humor'' instead of ''humour''.'
+
+- name: 'humours -> humors'
+  rule: AmericanSpelling.yml
+  input: 'humours'
+  want: '1:1:Matt.AmericanSpelling:Use ''humors'' instead of ''humours''.'
+
+- name: 'humoured -> humored'
+  rule: AmericanSpelling.yml
+  input: 'humoured'
+  want: '1:1:Matt.AmericanSpelling:Use ''humored'' instead of ''humoured''.'
+
+- name: 'humouring -> humoring'
+  rule: AmericanSpelling.yml
+  input: 'humouring'
+  want: '1:1:Matt.AmericanSpelling:Use ''humoring'' instead of ''humouring''.'
+
+- name: 'neighbour -> neighbor'
+  rule: AmericanSpelling.yml
+  input: 'neighbour'
+  want: '1:1:Matt.AmericanSpelling:Use ''neighbor'' instead of ''neighbour''.'
+
+- name: 'neighbours -> neighbors'
+  rule: AmericanSpelling.yml
+  input: 'neighbours'
+  want: '1:1:Matt.AmericanSpelling:Use ''neighbors'' instead of ''neighbours''.'
+
+- name: 'odour -> odor'
+  rule: AmericanSpelling.yml
+  input: 'odour'
+  want: '1:1:Matt.AmericanSpelling:Use ''odor'' instead of ''odour''.'
+
+- name: 'odours -> odors'
+  rule: AmericanSpelling.yml
+  input: 'odours'
+  want: '1:1:Matt.AmericanSpelling:Use ''odors'' instead of ''odours''.'
+
+- name: 'rumour -> rumor'
+  rule: AmericanSpelling.yml
+  input: 'rumour'
+  want: '1:1:Matt.AmericanSpelling:Use ''rumor'' instead of ''rumour''.'
+
+- name: 'rumours -> rumors'
+  rule: AmericanSpelling.yml
+  input: 'rumours'
+  want: '1:1:Matt.AmericanSpelling:Use ''rumors'' instead of ''rumours''.'
+
+- name: 'fibre -> fiber'
+  rule: AmericanSpelling.yml
+  input: 'fibre'
+  want: '1:1:Matt.AmericanSpelling:Use ''fiber'' instead of ''fibre''.'
+
+- name: 'fibres -> fibers'
+  rule: AmericanSpelling.yml
+  input: 'fibres'
+  want: '1:1:Matt.AmericanSpelling:Use ''fibers'' instead of ''fibres''.'
+
+- name: 'litre -> liter'
+  rule: AmericanSpelling.yml
+  input: 'litre'
+  want: '1:1:Matt.AmericanSpelling:Use ''liter'' instead of ''litre''.'
+
+- name: 'litres -> liters'
+  rule: AmericanSpelling.yml
+  input: 'litres'
+  want: '1:1:Matt.AmericanSpelling:Use ''liters'' instead of ''litres''.'
+
+- name: 'metre -> meter'
+  rule: AmericanSpelling.yml
+  input: 'metre'
+  want: '1:1:Matt.AmericanSpelling:Use ''meter'' instead of ''metre''.'
+
+- name: 'metres -> meters'
+  rule: AmericanSpelling.yml
+  input: 'metres'
+  want: '1:1:Matt.AmericanSpelling:Use ''meters'' instead of ''metres''.'
+
+- name: 'centring -> centering'
+  rule: AmericanSpelling.yml
+  input: 'centring'
+  want: '1:1:Matt.AmericanSpelling:Use ''centering'' instead of ''centring''.'
+
+- name: 'defence -> defense'
+  rule: AmericanSpelling.yml
+  input: 'defence'
+  want: '1:1:Matt.AmericanSpelling:Use ''defense'' instead of ''defence''.'
+
+- name: 'defences -> defenses'
+  rule: AmericanSpelling.yml
+  input: 'defences'
+  want: '1:1:Matt.AmericanSpelling:Use ''defenses'' instead of ''defences''.'
+
+- name: 'offence -> offense'
+  rule: AmericanSpelling.yml
+  input: 'offence'
+  want: '1:1:Matt.AmericanSpelling:Use ''offense'' instead of ''offence''.'
+
+- name: 'offences -> offenses'
+  rule: AmericanSpelling.yml
+  input: 'offences'
+  want: '1:1:Matt.AmericanSpelling:Use ''offenses'' instead of ''offences''.'
+
+- name: 'licence -> license'
+  rule: AmericanSpelling.yml
+  input: 'licence'
+  want: '1:1:Matt.AmericanSpelling:Use ''license'' instead of ''licence''.'
+
+- name: 'licences -> licenses'
+  rule: AmericanSpelling.yml
+  input: 'licences'
+  want: '1:1:Matt.AmericanSpelling:Use ''licenses'' instead of ''licences''.'
+
+- name: 'practise -> practice'
+  rule: AmericanSpelling.yml
+  input: 'practise'
+  want: '1:1:Matt.AmericanSpelling:Use ''practice'' instead of ''practise''.'
+
+- name: 'practised -> practiced'
+  rule: AmericanSpelling.yml
+  input: 'practised'
+  want: '1:1:Matt.AmericanSpelling:Use ''practiced'' instead of ''practised''.'
+
+- name: 'practises -> practices'
+  rule: AmericanSpelling.yml
+  input: 'practises'
+  want: '1:1:Matt.AmericanSpelling:Use ''practices'' instead of ''practises''.'
+
+- name: 'practising -> practicing'
+  rule: AmericanSpelling.yml
+  input: 'practising'
+  want: '1:1:Matt.AmericanSpelling:Use ''practicing'' instead of ''practising''.'
+
+- name: 'realise -> realize'
+  rule: AmericanSpelling.yml
+  input: 'realise'
+  want: '1:1:Matt.AmericanSpelling:Use ''realize'' instead of ''realise''.'
+
+- name: 'realised -> realized'
+  rule: AmericanSpelling.yml
+  input: 'realised'
+  want: '1:1:Matt.AmericanSpelling:Use ''realized'' instead of ''realised''.'
+
+- name: 'realises -> realizes'
+  rule: AmericanSpelling.yml
+  input: 'realises'
+  want: '1:1:Matt.AmericanSpelling:Use ''realizes'' instead of ''realises''.'
+
+- name: 'realising -> realizing'
+  rule: AmericanSpelling.yml
+  input: 'realising'
+  want: '1:1:Matt.AmericanSpelling:Use ''realizing'' instead of ''realising''.'
+
+- name: 'recognise -> recognize'
+  rule: AmericanSpelling.yml
+  input: 'recognise'
+  want: '1:1:Matt.AmericanSpelling:Use ''recognize'' instead of ''recognise''.'
+
+- name: 'recognised -> recognized'
+  rule: AmericanSpelling.yml
+  input: 'recognised'
+  want: '1:1:Matt.AmericanSpelling:Use ''recognized'' instead of ''recognised''.'
+
+- name: 'recognises -> recognizes'
+  rule: AmericanSpelling.yml
+  input: 'recognises'
+  want: '1:1:Matt.AmericanSpelling:Use ''recognizes'' instead of ''recognises''.'
+
+- name: 'recognising -> recognizing'
+  rule: AmericanSpelling.yml
+  input: 'recognising'
+  want: '1:1:Matt.AmericanSpelling:Use ''recognizing'' instead of ''recognising''.'
+
+- name: 'normalise -> normalize'
+  rule: AmericanSpelling.yml
+  input: 'normalise'
+  want: '1:1:Matt.AmericanSpelling:Use ''normalize'' instead of ''normalise''.'
+
+- name: 'normalised -> normalized'
+  rule: AmericanSpelling.yml
+  input: 'normalised'
+  want: '1:1:Matt.AmericanSpelling:Use ''normalized'' instead of ''normalised''.'
+
+- name: 'normalises -> normalizes'
+  rule: AmericanSpelling.yml
+  input: 'normalises'
+  want: '1:1:Matt.AmericanSpelling:Use ''normalizes'' instead of ''normalises''.'
+
+- name: 'normalising -> normalizing'
+  rule: AmericanSpelling.yml
+  input: 'normalising'
+  want: '1:1:Matt.AmericanSpelling:Use ''normalizing'' instead of ''normalising''.'
+
+- name: 'initialise -> initialize'
+  rule: AmericanSpelling.yml
+  input: 'initialise'
+  want: '1:1:Matt.AmericanSpelling:Use ''initialize'' instead of ''initialise''.'
+
+- name: 'initialised -> initialized'
+  rule: AmericanSpelling.yml
+  input: 'initialised'
+  want: '1:1:Matt.AmericanSpelling:Use ''initialized'' instead of ''initialised''.'
+
+- name: 'initialises -> initializes'
+  rule: AmericanSpelling.yml
+  input: 'initialises'
+  want: '1:1:Matt.AmericanSpelling:Use ''initializes'' instead of ''initialises''.'
+
+- name: 'initialising -> initializing'
+  rule: AmericanSpelling.yml
+  input: 'initialising'
+  want: '1:1:Matt.AmericanSpelling:Use ''initializing'' instead of ''initialising''.'
+
+- name: 'organisation -> organization'
+  rule: AmericanSpelling.yml
+  input: 'organisation'
+  want: '1:1:Matt.AmericanSpelling:Use ''organization'' instead of ''organisation''.'
+
+- name: 'organisations -> organizations'
+  rule: AmericanSpelling.yml
+  input: 'organisations'
+  want: '1:1:Matt.AmericanSpelling:Use ''organizations'' instead of ''organisations''.'
+
+- name: 'optimisation -> optimization'
+  rule: AmericanSpelling.yml
+  input: 'optimisation'
+  want: '1:1:Matt.AmericanSpelling:Use ''optimization'' instead of ''optimisation''.'
+
+- name: 'optimisations -> optimizations'
+  rule: AmericanSpelling.yml
+  input: 'optimisations'
+  want: '1:1:Matt.AmericanSpelling:Use ''optimizations'' instead of ''optimisations''.'
+
+- name: 'travelled -> traveled'
+  rule: AmericanSpelling.yml
+  input: 'travelled'
+  want: '1:1:Matt.AmericanSpelling:Use ''traveled'' instead of ''travelled''.'
+
+- name: 'travelling -> traveling'
+  rule: AmericanSpelling.yml
+  input: 'travelling'
+  want: '1:1:Matt.AmericanSpelling:Use ''traveling'' instead of ''travelling''.'
+
+- name: 'cancelled -> canceled'
+  rule: AmericanSpelling.yml
+  input: 'cancelled'
+  want: '1:1:Matt.AmericanSpelling:Use ''canceled'' instead of ''cancelled''.'
+
+- name: 'cancelling -> canceling'
+  rule: AmericanSpelling.yml
+  input: 'cancelling'
+  want: '1:1:Matt.AmericanSpelling:Use ''canceling'' instead of ''cancelling''.'
+
+- name: 'enrolment -> enrollment'
+  rule: AmericanSpelling.yml
+  input: 'enrolment'
+  want: '1:1:Matt.AmericanSpelling:Use ''enrollment'' instead of ''enrolment''.'
+
+- name: 'enrolments -> enrollments'
+  rule: AmericanSpelling.yml
+  input: 'enrolments'
+  want: '1:1:Matt.AmericanSpelling:Use ''enrollments'' instead of ''enrolments''.'
+
+- name: 'fulfilment -> fulfillment'
+  rule: AmericanSpelling.yml
+  input: 'fulfilment'
+  want: '1:1:Matt.AmericanSpelling:Use ''fulfillment'' instead of ''fulfilment''.'
+
+- name: 'fulfilments -> fulfillments'
+  rule: AmericanSpelling.yml
+  input: 'fulfilments'
+  want: '1:1:Matt.AmericanSpelling:Use ''fulfillments'' instead of ''fulfilments''.'
+
+- name: 'Colour -> Color keeps capital'
+  rule: AmericanSpelling.yml
+  input: 'Colour'
+  want: '1:1:Matt.AmericanSpelling:Use ''Color'' instead of ''Colour''.'

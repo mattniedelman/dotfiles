@@ -1,0 +1,170 @@
+- name: 'flags a British spelling in a link label'
+  rule: AmericanSpelling.yml
+  input: 'Read the [colour guide](https://example.com/guide).'
+  contains: Matt.AmericanSpelling
+
+- name: 'flags a British spelling in scare quotes'
+  rule: AmericanSpelling.yml
+  input: 'The so-called "colour" fix is wrong.'
+  contains: Matt.AmericanSpelling
+
+- name: 'flags prose colour after a vale on'
+  rule: AmericanSpelling.yml
+  input: |
+    <!-- vale off -->
+    The colour of the cache is red.
+    <!-- vale on -->
+
+    The colour of the cache is red.
+  contains: Matt.AmericanSpelling
+
+- name: 'flags labour costs as context'
+  rule: AmericanSpelling.yml
+  input: 'Labour costs dominate the cache budget.'
+  contains: Matt.AmericanSpelling
+
+- name: 'leaves a British spelling inside vale off and on'
+  rule: AmericanSpelling.yml
+  input: |
+    <!-- vale off -->
+    The colour of the cache is red.
+    <!-- vale on -->
+  want: ''
+
+- name: 'leaves American counterparts'
+  rule: AmericanSpelling.yml
+  input: 'The color, behavior, center, and analyze steps are fine.'
+  want: ''
+
+- name: 'leaves more American counterparts'
+  rule: AmericanSpelling.yml
+  input: 'We optimize, organize, label, and model the cache.'
+  want: ''
+
+- name: 'leaves labeled and labor'
+  rule: AmericanSpelling.yml
+  input: 'The cache entries are labeled, and labor costs are low.'
+  want: ''
+
+- name: 'leaves Denise, anise, advise, exercise, and promise'
+  rule: AmericanSpelling.yml
+  input: 'Denise will advise on the exercise and promise of anise.'
+  want: ''
+
+- name: 'leaves revise, surprise, and compromise'
+  rule: AmericanSpelling.yml
+  input: 'We revise the plan, note the surprise, and accept a compromise.'
+  want: ''
+
+- name: 'leaves dialogue, monologue, analogue, and catalogue'
+  rule: AmericanSpelling.yml
+  input: 'The monologue and dialogue use an analogue catalogue.'
+  want: ''
+
+- name: 'leaves contour, glamour, and genre'
+  rule: AmericanSpelling.yml
+  input: 'The contour of the glamour genre is clear.'
+  want: ''
+
+- name: 'leaves advice, device, and devise'
+  rule: AmericanSpelling.yml
+  input: 'The advice is to devise a device for the cache.'
+  want: ''
+
+- name: 'leaves dialogue, analyses, and organism'
+  rule: AmericanSpelling.yml
+  input: 'The dialogue analyses the organism.'
+  want: ''
+
+- name: 'leaves American favor, flavor, honor, humor, and neighbor'
+  rule: AmericanSpelling.yml
+  input: 'Our favorite flavor, honor, humor, and neighbor stay in American form.'
+  want: ''
+
+- name: 'leaves American odor, rumor, fiber, liter, and meter'
+  rule: AmericanSpelling.yml
+  input: 'The odor, rumor, fiber, liter, and meter are American.'
+  want: ''
+
+- name: 'leaves American centering, defense, offense, license, and practice'
+  rule: AmericanSpelling.yml
+  input: 'The centering, defense, offense, license, and practice are American.'
+  want: ''
+
+- name: 'leaves American realize, recognize, normalize, and initialize'
+  rule: AmericanSpelling.yml
+  input: 'We realize, recognize, normalize, and initialize the cache.'
+  want: ''
+
+- name: 'leaves American organization and optimization'
+  rule: AmericanSpelling.yml
+  input: 'The organization owns the optimization work.'
+  want: ''
+
+- name: 'leaves American traveled, traveling, canceled, and canceling'
+  rule: AmericanSpelling.yml
+  input: 'The cache traveled, is traveling, was canceled, and is canceling.'
+  want: ''
+
+- name: 'leaves American enrollment and fulfillment'
+  rule: AmericanSpelling.yml
+  input: 'The enrollment and fulfillment of the cache order are done.'
+  want: ''
+
+- name: 'leaves the Labour Party and Fibre Channel names'
+  rule: AmericanSpelling.yml
+  input: 'The Labour Party and Fibre Channel are named.'
+  want: ''
+
+- name: 'leaves identifiers'
+  rule: AmericanSpelling.yml
+  input: 'Set colour_mode and behaviourFlag in the config.'
+  want: ''
+
+- name: 'leaves code spans'
+  rule: AmericanSpelling.yml
+  input: 'Run `set colour` and `analyse --fast` in the shell.'
+  want: ''
+
+- name: 'leaves code spans with new words'
+  rule: AmericanSpelling.yml
+  input: 'Run `set fibre` and `realise --fast` in the shell.'
+  want: ''
+
+- name: 'leaves a path'
+  rule: AmericanSpelling.yml
+  input: 'Edit config/colour/theme.yml before the build.'
+  want: ''
+
+- name: 'leaves a path with new words'
+  rule: AmericanSpelling.yml
+  input: 'Edit config/honour/humour.yml before the build.'
+  want: ''
+
+- name: 'leaves a URL'
+  rule: AmericanSpelling.yml
+  input: 'See https://example.com/colour/guide for details.'
+  want: ''
+
+- name: 'leaves a URL with new words'
+  rule: AmericanSpelling.yml
+  input: 'See https://example.com/honour/rumour for details.'
+  want: ''
+
+- name: 'leaves a link destination'
+  rule: AmericanSpelling.yml
+  input: 'See [the guide](https://example.com/colour-guide).'
+  want: ''
+
+- name: 'leaves a link destination with new words'
+  rule: AmericanSpelling.yml
+  input: 'See [the guide](https://example.com/neighbour-odour).'
+  want: ''
+
+- name: 'leaves metre, practise, and Fibre Channel inside vale off and on'
+  rule: AmericanSpelling.yml
+  input: |
+    <!-- vale off -->
+    The metre and practise notes name Fibre Channel.
+    <!-- vale on -->
+  want: ''
