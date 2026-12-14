@@ -1,13 +1,4 @@
-providers:
-  webSearchOrder:
-    - public
-    - duckduckgo
-    - startpage
-  webSearchExclude:
-    - google
-    - ecosia
-    - mojeek
-setupVersion: 2
+setupVersion: 3
 disabledProviders:
   - claude
 skills:
@@ -15,16 +6,25 @@ skills:
   customDirectories:
     - /home/matt-niedelman/.agents/skills
 modelRoles:
-  default: amazon-bedrock/us.anthropic.claude-opus-5-5:high
-  smol: amazon-bedrock/us.anthropic.claude-haiku-4-5
-  slow: amazon-bedrock/us.anthropic.claude-opus-4-8:high
-  plan: amazon-bedrock/us.anthropic.claude-opus-4-8:high
+  default: litellm/us.openai.gpt-6.1-sol:medium
+  slow: litellm/us.anthropic.claude-opus-5-5:high
+  plan: litellm/us.anthropic.claude-opus-5-5:high
+  web: web/public
+  judge: litellm/us.anthropic.claude-haiku-5-5
+  task: litellm/us.amazon.ergo-1.0:medium
+  advisor: litellm/us.anthropic.claude-opus-5-5:medium
+  commit: "@smol:low"
+  tiny: "@smol:low"
+  widget: "@smol:low"
+  memory: "@smol"
+  smol: litellm/us.anthropic.claude-haiku-5-5
 memory:
   backend: hindsight
 hindsight:
   apiUrl: http://127.0.0.1:9077
-  bankId: claude_code
-  scoping: global
+  scoping: per-project-tagged
+  globalScope: true
+  bankId: omp
 tools:
   approvalMode: yolo
   approval:
@@ -41,16 +41,6 @@ tools:
     mcp__plugin_slack_slack_slack_update_canvas: prompt
 bash:
   patterns:
-    - match: rm -rf ~/.context-engine/*
-      approval: allow
-    - match: rm -fr ~/.context-engine/*
-      approval: allow
-    - match: rm -rf /home/mattniedelman/.context-engine/*
-      approval: allow
-    - match: rm -fr /home/mattniedelman/.context-engine/*
-      approval: allow
-    - match: rm -rf *
-      approval: allow
     - match: sudo *
       approval: deny
     - match: git push --force*
@@ -71,6 +61,8 @@ bash:
       approval: deny
     - match: "* -m pip *"
       approval: deny
+  autoBackground:
+    thresholdMs: 30000
 statusLine:
   preset: default
   separator: pipe
@@ -82,23 +74,38 @@ terminal:
   showProgress: true
 tui:
   tight: false
+  codeFrame: true
+  resizeScrollback: rebuild
+  screen: fullscreen
 display:
   cacheMissMarker: true
   shimmer: disabled
 personality: pragmatic
 advisor:
-  enabled: false
+  enabled: true
+  reviewInterval: 1
+  reviewMode: agent-end
+  syncBacklog: "off"
+  continueSeverity: blocker
+  maxNotesPerUpdate: 2
 doubleEscapeAction: tree
 features:
-  unexpectedStopDetection: none
+  unexpectedStopDetection: mechanical
 compaction:
   idleEnabled: true
+  methodOrder:
+    - remote
+    - handoff
+    - shake
+    - soft
 ttsr:
   contextMode: discard
+  judge: on
 read:
   renderMarkdown: true
 lsp:
   formatOnWrite: false
+  diagnosticsOnEdit: true
 bashInterceptor:
   enabled: false
 astGrep:
@@ -112,13 +119,14 @@ debug:
 computer:
   enabled: false
 checkpoint:
-  enabled: false
+  enabled: true
 browser:
   cmux: false
 dev:
   autoqa: false
 plan:
   defaultOnStartup: false
+  enabled: true
 goal:
   enabled: true
 collab:
@@ -126,20 +134,25 @@ collab:
 share:
   serverUrl: ""
 task:
-  eager: preferred
+  eager: always
   batch: true
   enableLsp: true
   isolation:
     commits: ai
     enabled: true
+    apply: false
   enableEffort: true
+  steps: false
+  maxRuntimeMs: 1800000
+  crossInstance: false
 theme:
-  dark: dark-volcanic
-symbolPreset: nerd
+  dark: dark-arctic
+symbolPreset: unicode
 hideThinkingBlock: false
 eval:
   js: false
-defaultThinkingLevel: high
+  autoProvision: false
+defaultThinkingLevel: medium
 autolearn:
   enabled: true
   autoContinue: true
@@ -147,7 +160,37 @@ proseOnlyThinking: false
 todo:
   reminders: true
 shellPath: /usr/bin/bash
-extensions:
-  - ~/.omp/hooks/roborev.ts
+extensions: []
 isolation:
   backend: auto
+retry:
+  fallbackChains:
+    web:
+      - web/duckduckgo
+      - web/startpage
+  maxRetries: 3
+  maxDelayMs: 30000
+  modelFallback: false
+update:
+  auto: false
+composer:
+  predictions: false
+  shape: pi
+  tokenRate: true
+emojiAutocomplete: false
+startup:
+  quiet: false
+enabledModels:
+  - litellm/*
+modelRoleStorage: global
+web_search:
+  enabled: true
+find:
+  enabled: on
+secrets:
+  enabled: true
+images:
+  questionRouting: active
+mcp:
+  enableProjectConfig: false
+  evalNamespaces: true
