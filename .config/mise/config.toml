@@ -182,6 +182,7 @@ goss = "latest"
 "npm:issue-graph" = "latest"
 "npm:@the-open-engine-company/zeroshot" = "latest"
 vale = "latest"
+"github:errata-ai/vale-ls" = { version = "0.6.0", asset_pattern = "vale-ls-x86_64-unknown-linux-gnu.zip" }
 "npm:skills" = "latest"
 dagger = "latest"
 
