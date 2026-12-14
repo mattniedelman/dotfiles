@@ -12,8 +12,14 @@ Investigation (reading code, running diagnostics,
 reporting findings) and action (editing files, applying fixes,
 creating plans with todos) are separate phases.
 Do not cross into action during an investigation unless explicitly asked.
-When asked to "look into", "check", "investigate", or "set up" something,
+When asked to "look into", "check", or "investigate" something,
 report what you find and stop -- do not start planning or fixing unless told to.
+
+An explicit instruction to set up, implement, or apply a change authorizes the necessary
+in-scope configuration and verification. Do not ask again for each prerequisite
+or treat an isolated draft as the finished implementation. Ask only when the
+next action crosses a separate permission boundary, such as spending, publishing,
+or changing unrelated systems.
 
 ## Debugging
 
@@ -27,6 +33,15 @@ After applying a config or service change,
 always verify the running process has been restarted/reloaded to pick up the
 change.
 Do not declare a fix complete until the fix is confirmed in the running system.
+
+Before testing an integration, confirm the process under test has loaded the
+required configuration and can execute its configured dependency. Test the actual
+user workflow, not just the dependency in isolation. Report component checks as
+component checks, never as end-to-end success.
+
+When feedback is asynchronous, observe its documented deferred delivery before
+declaring it missing. Keep proposed safeguards distinct from user requirements;
+do not make extra mechanisms a completion gate without the user's agreement.
 
 When reading log files for analysis,
 always read the FULL file (or at minimum tail/grep for relevant entries) --
