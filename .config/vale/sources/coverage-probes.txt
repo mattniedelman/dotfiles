@@ -1,5 +1,5 @@
 # One probe sentence per AI-writing pattern from the avoid-ai-writing, ai-writing-detector,
-# humanizer and writing-whip skills. Format: id|sentence. Run as a .pi-drafts/ file.
+# humanizer and writing-whip skills. Format: id|sentence. Run as a .agent-drafts/ file.
 det.transition|Moreover, the cache is warm. Furthermore, the index is small.
 det.chatbot|I hope this helps with the migration.
 det.sycophantic|You're absolutely right about the cache.
@@ -79,3 +79,38 @@ ww.despite|Despite these challenges, the cache is a success.
 ww.where_header|## What we do differently
 ww.preamble|Two constraints shape the design.
 ww.counting|One endpoint, rather than four, for two reasons.
+spell.colour|The colour of the cache is red.
+spell.behaviour|The behaviour of the cache is stable.
+spell.centre|The centre of the cache is busy.
+spell.analyse|We analyse the cache logs.
+spell.optimise|We optimise the cache.
+spell.organise|We organise the cache keys.
+spell.labelled|The cache entries are labelled.
+spell.modelled|The cache is modelled as a queue.
+spell.labour|Labour costs dominate the cache budget.
+spell.clean|The color of the cache is red and the behavior is stable.
+spell.favour|Our favourite cache is fast.
+spell.flavour|The flavour of the cache logs is plain.
+spell.honour|The honour of the cache team is ours.
+spell.humour|The humour in the cache logs is dry.
+spell.neighbour|The neighbour cache is warm.
+spell.odour|The odour from the disk is strange.
+spell.rumour|The rumour about the cache is false.
+spell.fibre|The fibre channel link is slow.
+spell.litre|The cache holds one litre.
+spell.metre|The cache index is one metre wide.
+spell.centring|Centring the cache index helps.
+spell.defence|The defence of the cache is strong.
+spell.offence|The offence is in the cache code.
+spell.licence|The licence covers the cache.
+spell.practise|We practise cache tuning.
+spell.realise|We realise the cache is slow.
+spell.recognise|We recognise the cache pattern.
+spell.normalise|We normalise the cache keys.
+spell.initialise|We initialise the cache.
+spell.organisation|The organisation owns the cache.
+spell.optimisation|The optimisation of the cache is done.
+spell.travelled|The cache travelled across regions.
+spell.cancelled|The cache job was cancelled.
+spell.enrolment|The enrolment in the cache pool is open.
+spell.fulfilment|The fulfilment of the cache order is done.
