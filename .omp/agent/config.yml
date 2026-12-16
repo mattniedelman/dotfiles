@@ -1,12 +1,13 @@
 setupVersion: 3
 disabledProviders:
   - claude
+  - claude-md
 skills:
   enableAgentsUser: false
   customDirectories:
     - /home/matt-niedelman/.agents/skills
 modelRoles:
-  default: litellm/us.openai.gpt-6.1-sol:medium
+  default: litellm/us.anthropic.claude-opus-5-5:medium
   slow: litellm/us.anthropic.claude-opus-5-5:high
   plan: litellm/us.anthropic.claude-opus-5-5:high
   web: web/public
@@ -63,6 +64,7 @@ bash:
       approval: deny
   autoBackground:
     thresholdMs: 30000
+  gitGuard: true
 statusLine:
   preset: default
   separator: pipe
@@ -80,13 +82,13 @@ tui:
 display:
   cacheMissMarker: true
   shimmer: disabled
-personality: pragmatic
+personality: default
 advisor:
   enabled: true
   reviewInterval: 1
   reviewMode: agent-end
   syncBacklog: "off"
-  continueSeverity: blocker
+  continueSeverity: concern
   maxNotesPerUpdate: 2
 doubleEscapeAction: tree
 features:
@@ -98,6 +100,8 @@ compaction:
     - handoff
     - shake
     - soft
+  experimentalContextManagement: true
+  handoffSaveToDisk: true
 ttsr:
   contextMode: discard
   judge: on
@@ -111,7 +115,7 @@ bashInterceptor:
 astGrep:
   enabled: true
 github:
-  enabled: false
+  enabled: true
 security:
   enabled: false
 debug:
@@ -144,7 +148,7 @@ task:
   enableEffort: true
   steps: false
   maxRuntimeMs: 1800000
-  crossInstance: false
+  crossInstance: true
 theme:
   dark: dark-arctic
 symbolPreset: unicode
@@ -152,6 +156,8 @@ hideThinkingBlock: false
 eval:
   js: false
   autoProvision: false
+  tools:
+    enabled: true
 defaultThinkingLevel: medium
 autolearn:
   enabled: true
@@ -188,9 +194,16 @@ web_search:
 find:
   enabled: on
 secrets:
-  enabled: true
+  enabled: on
 images:
   questionRouting: active
 mcp:
   enableProjectConfig: false
   evalNamespaces: true
+disabledExtensions: []
+edit:
+  mode: hashline
+python:
+  kernelMode: session
+ratchet:
+  enabled: true

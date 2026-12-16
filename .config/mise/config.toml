@@ -29,7 +29,7 @@ pi = "latest"
 # Co-install hindsight-api + langchain-text-splitters into the embed venv so the
 # `uvx hindsight-api@VER` env survives uv cache GC and includes the package that
 # hindsight-api imports lazily but does not declare as a dependency.
-"pipx:hindsight-embed" = { version = "1.1.0", uvx_args = "--with hindsight-api --with langchain-text-splitters" }
+"pipx:hindsight-embed" = { version = "1.3.2", uvx_args = "--with hindsight-api==1.3.2 --with langchain-text-splitters" }
 "pipx:sparkrun" = "latest"
 "pipx:evo-hq-cli" = "latest"
 llmfit = "latest"
@@ -185,7 +185,9 @@ vale = "latest"
 "npm:skills" = "latest"
 dagger = "latest"
 
-"github:backnotprop/plannotator" = { version = "0.29.31", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator" }
+# postinstall: restart the Inbox unit on the new version (see the
+# plannotator-inbox-restart task for why it waits).
+"github:backnotprop/plannotator" = { version = "0.29.36", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator", postinstall = 'if systemctl --user is-active -q dev.mise.plannotator-inbox.service; then systemd-run --user --collect --quiet --setenv=PLANNOTATOR_VERSION="$MISE_TOOL_VERSION" "$(command -v mise)" run plannotator-inbox-restart; fi' }
 "github:smarzban/tsk" = "latest"
 "github:opengrep/opengrep" = "latest"
 "github:plannotator/plannotator-tui" = "latest"
@@ -255,6 +257,56 @@ run = "mise outdated"
 [tasks.prune]
 description = "Remove unused tool versions"
 run = "mise prune"
+
+# Started by plannotator's postinstall through systemd-run. `mise upgrade --bump`
+# installs (and runs postinstall) before it writes the new pin, and the unit runs
+# the shim, so restarting at once would start the old version again. Wait until
+# the global config selects the installed version, then until no launched agent
+# is mid-turn (a restart ends those sessions), then restart. A turn still running
+# after 30 minutes does not hold the upgrade back.
+[tasks.plannotator-inbox-restart]
+description = "Restart the Plannotator Inbox once the config selects PLANNOTATOR_VERSION and it is idle"
+run = '''
+want="${PLANNOTATOR_VERSION:?}"
+deadline=$(( $(date +%s) + 1800 ))
+until [ "$(mise current github:backnotprop/plannotator)" = "$want" ]; do
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    echo "plannotator $want was never selected by the config; Inbox not restarted" >&2
+    exit 1
+  fi
+  sleep 5
+done
+deadline=$(( $(date +%s) + 1800 ))
+until mise run plannotator-inbox-idle; do
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    echo "launched agents still mid-turn after 30m; restarting the Inbox anyway" >&2
+    break
+  fi
+  sleep 15
+done
+exec systemctl --user try-restart dev.mise.plannotator-inbox.service
+'''
+
+# Exits 0 when no Inbox-launched agent session is mid-turn. Reads the Inbox's
+# own (undocumented) window API; when that fails, it warns and counts as idle,
+# so an API change cannot block every later restart.
+[tasks.plannotator-inbox-idle]
+description = "Succeed when no Plannotator Inbox-launched agent is mid-turn"
+run = '''
+url=$(plannotator inbox status --json | jq -er 'select(.running) | .url') || {
+  echo "plannotator-inbox-idle: Inbox not running; counting as idle" >&2
+  exit 0
+}
+busy=$(curl -fsS -m 10 "${url}api/inbox/threads" |
+  jq -e '[.agents[].agents[] | select(.launch != null and .state == "working")] | length') || {
+  echo "plannotator-inbox-idle: could not read agent states from ${url}; counting as idle" >&2
+  exit 0
+}
+if [ "$busy" -gt 0 ]; then
+  echo "plannotator-inbox-idle: $busy launched agent(s) mid-turn" >&2
+  exit 1
+fi
+'''
 
 # ── dotfiles repo ────────────────────────────────────────────────────────────
 
@@ -447,6 +499,9 @@ phase = "pre-packages"
 # ~/.config/systemd/user — template services that can't be expressed in
 # [bootstrap.linux.systemd.units] (instantiated template, no WantedBy)
 "~/.config/systemd/user/notify-rclone-failure@.service" = { mode = "symlink" }
+# Drop-ins for the mise-managed Plannotator Inbox (see the unit below)
+"~/.config/systemd/user/dev.mise.plannotator-inbox.service.d/kill-mode.conf" = { mode = "symlink" }
+"~/.config/systemd/user/plannotator-inbox.service.d/mise-managed.conf" = { mode = "symlink" }
 "~/.config/television" = { mode = "symlink" }
 "~/.config/vale" = {}
 
@@ -576,6 +631,23 @@ exec_stop = "~/.local/share/mise/shims/hindsight-embed -p claude-code ui stop"
 
 [bootstrap.services.mise-history]
 builtin = "history-watch"
+
+# Plannotator Inbox. Mirrors the unit plannotator writes for itself
+# (plannotator-inbox.service) but runs the shim, so it follows the pinned
+# version; the tool's postinstall restarts it after an upgrade. On Linux this is
+# dev.mise.plannotator-inbox.service; KillMode=process comes from a drop-in (no
+# mise key). While Routines are on, plannotator rewrites and enables its own unit
+# at every start; a drop-in keeps that one from starting.
+[bootstrap.services.plannotator-inbox]
+scope = "user"
+description = "Plannotator Inbox"
+command = "~/.local/share/mise/shims/plannotator inbox --no-open"
+environment = { PLANNOTATOR_DATA_DIR = "%h/.plannotator", PLANNOTATOR_INBOX_LOGIN_ITEM = "1" }
+requires_tools = true
+# Hold restarts that `mise bootstrap` makes while a launched agent is mid-turn.
+# restart_when cannot restart anyway on timeout: "skip" leaves the old
+# definition running and the next apply tries again.
+restart_when = { run = "mise run plannotator-inbox-idle", timeout = "30m", on_timeout = "skip" }
 
 # ── reload hooks ─────────────────────────────────────────────────────────────
 # Run after `mise dot apply` or `mise dot rollback` modifies matching files.
