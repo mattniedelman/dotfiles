@@ -2,19 +2,37 @@ AWS
 Anthropic
 Basic Memory
 Beads
+BERTopic
 Claude
 Codex
+(?i)coreutils
+Dagster
+Dependabot
+(?i)exploitability
 GitHub
 GitHub Actions
+Glasswing
+Grafana
 Harbor
 Hindsight
 Imprivata
+(?i)jumpbox
+Kubernetes
 LiteLLM
+Mattermost
 Microsoft
+(?i)omp
 OpenAI
+(?i)pentest(s|ing|ers?)?
 Pi
+Plannotator
 Ralph
+Skaffold
 Skillshare
+Strimzi
+Typer
+uv
 Vale
+(?i)vulns?
 Worktrunk
 Zeroshot
