@@ -1,7 +1,7 @@
 {
   "servers": {
     "vale": {
-      "command": "/home/matt-niedelman/.local/share/mise/installs/github-errata-ai-vale-ls/0.6.0/vale-ls",
+      "command": "/home/matt-niedelman/.local/share/mise/shims/vale-ls",
       "args": [],
       "fileTypes": [".md", ".markdown"],
       "languageId": "markdown",
