@@ -35,9 +35,8 @@ If the debugging loop hits 3 attempts with no root cause,
 stop and state clearly what you know and what you don't. Do not keep probing.
 
 After applying a config or service change,
-always verify the running process has been restarted/reloaded to pick up the
-change.
-Do not declare a fix complete until the fix is confirmed in the running system.
+verify that the running process restarted or reloaded and picked up the change.
+Report a fix as complete only after the running system confirms it.
 
 Before testing an integration, confirm the process under test has loaded the
 required configuration and can execute its configured dependency. Test the actual
@@ -48,7 +47,7 @@ When feedback is asynchronous, observe its documented deferred delivery before
 declaring it missing.
 
 When reading log files for analysis,
-read the full file, or at minimum tail/grep for relevant entries.
+read the full file, or at minimum tail or grep it for relevant entries.
 Never read only the head of a log file and assume it is representative.
 
 ## Process management
@@ -61,8 +60,8 @@ ask whether the architecture is right before layering on process-management
 complexity.
 
 Do not call lifecycle commands (start, stop, init,
-restart) on services that manage themselves automatically.
-Check whether the service auto-starts before issuing manual start/stop calls.
+restart) on services that start and restart themselves.
+Check whether the service auto-starts before issuing manual start or stop calls.
 
 ## Watching for a condition
 
@@ -114,18 +113,16 @@ Do not create plain files under ~/basic-memory directly.
 
 ## Beads
 
-Never search the filesystem for a `.beads` directory (no `find`, no glob scans).
-If `bd` reports no database found,
-assume the user has one initialized and ask where it is,
-or ask them to run `bd init` themselves.
-The database is always in or above the current working directory, and `bd`
-resolves it automatically when run from the right directory.
+Never search the filesystem for a `.beads` directory, whether with `find`, a glob,
+or anything else.
+If `bd` can't find a database, assume the user has one initialized.
+Ask where it is, or ask the user to run `bd init`.
+`bd` finds the database from the current directory or a parent of it.
 
 ## Git projects
 
-All git repositories are stored as `~/projects/$GITHUB_ORG/$GITHUB_REPO`.
-When navigating to or searching for a project,
-scope filesystem operations to that directory.
+Git repositories live at `~/projects/$GITHUB_ORG/$GITHUB_REPO`.
+Scope project lookups and searches to that directory.
 
 ## Git workflow
 
@@ -138,9 +135,9 @@ Before making any git operation, identify the repo's branching strategy:
 
 Default to **git flow** when no strategy is evident:
 
-- `main` is the production branch; `dev` (or `develop`) is the integration branch.
-- Features branch from `dev` as `feature/<desc>`;
-  hotfixes branch from `main` as `hotfix/<desc>`.
+- `main` is the production branch. `dev` (or `develop`) is the integration branch.
+- Features branch from `dev` as `feature/<desc>`.
+  Hotfixes branch from `main` as `hotfix/<desc>`.
 - Merge with `--no-ff` (preserve branch topology).
   Never squash or rebase shared branches (`main`, `dev`).
 - All changes to `main` or `dev` go through a PR. Never commit directly.
@@ -153,7 +150,7 @@ Use `uv` for all Python package management.
 ## Plannotator Inbox
 
 This overrides the Plannotator Inbox reminder (`plannotator-inbox-reminder`) and
-the Plannotator skill's guidance about when to use Inbox.
+the guidance in the Plannotator skill about when to use Inbox.
 
 - Chat is the default for one or two questions, straightforward tradeoffs,
   and short back-and-forth, even during a larger task.
@@ -164,8 +161,8 @@ the Plannotator skill's guidance about when to use Inbox.
   Also use it when explicitly asked.
   Keep one thread per work stream.
 - Long work alone does not trigger Inbox.
-  Send progress updates and completion summaries wherever that work stream is
-  already being discussed.
-- Once a decision goes to Inbox, continue it there;
-  do not duplicate the question in chat.
-  If needed, link the waiting thread from chat.
+  Send progress updates and completion summaries wherever the user already
+  discusses that work stream.
+- Once a decision goes to Inbox, continue it there.
+  Do not duplicate the question in chat.
+  When the user asks about a pending decision, link its Inbox thread.
