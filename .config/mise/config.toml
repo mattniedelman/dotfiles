@@ -185,7 +185,9 @@ vale = "latest"
 "npm:skills" = "latest"
 dagger = "latest"
 
-"github:backnotprop/plannotator" = { version = "0.29.31", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator" }
+# postinstall: restart the Inbox unit on the new version (see the
+# plannotator-inbox-restart task for why it waits).
+"github:backnotprop/plannotator" = { version = "0.29.36", asset_pattern = "plannotator-linux-x64", rename_exe = "plannotator", postinstall = 'if systemctl --user is-active -q dev.mise.plannotator-inbox.service; then systemd-run --user --collect --quiet --setenv=PLANNOTATOR_VERSION="$MISE_TOOL_VERSION" "$(command -v mise)" run plannotator-inbox-restart; fi' }
 "github:smarzban/tsk" = "latest"
 "github:opengrep/opengrep" = "latest"
 "github:plannotator/plannotator-tui" = "latest"
@@ -255,6 +257,24 @@ run = "mise outdated"
 [tasks.prune]
 description = "Remove unused tool versions"
 run = "mise prune"
+
+# Started by plannotator's postinstall through systemd-run. `mise upgrade --bump`
+# installs (and runs postinstall) before it writes the new pin, and the unit runs
+# the shim, so restarting at once would start the old version again. Wait until
+# the global config selects the installed version, then restart.
+[tasks.plannotator-inbox-restart]
+description = "Restart the Plannotator Inbox once the config selects PLANNOTATOR_VERSION"
+run = '''
+want="${PLANNOTATOR_VERSION:?}"
+for _ in $(seq 360); do
+  if [ "$(mise current github:backnotprop/plannotator)" = "$want" ]; then
+    exec systemctl --user try-restart dev.mise.plannotator-inbox.service
+  fi
+  sleep 5
+done
+echo "plannotator $want was never selected by the config; Inbox not restarted" >&2
+exit 1
+'''
 
 # ── dotfiles repo ────────────────────────────────────────────────────────────
 
@@ -447,6 +467,9 @@ phase = "pre-packages"
 # ~/.config/systemd/user — template services that can't be expressed in
 # [bootstrap.linux.systemd.units] (instantiated template, no WantedBy)
 "~/.config/systemd/user/notify-rclone-failure@.service" = { mode = "symlink" }
+# Drop-ins for the mise-managed Plannotator Inbox (see the unit below)
+"~/.config/systemd/user/dev.mise.plannotator-inbox.service.d/kill-mode.conf" = { mode = "symlink" }
+"~/.config/systemd/user/plannotator-inbox.service.d/mise-managed.conf" = { mode = "symlink" }
 "~/.config/television" = { mode = "symlink" }
 "~/.config/vale" = {}
 
@@ -576,6 +599,19 @@ exec_stop = "~/.local/share/mise/shims/hindsight-embed -p claude-code ui stop"
 
 [bootstrap.services.mise-history]
 builtin = "history-watch"
+
+# Plannotator Inbox. Mirrors the unit plannotator writes for itself
+# (plannotator-inbox.service) but runs the shim, so it follows the pinned
+# version; the tool's postinstall restarts it after an upgrade. On Linux this is
+# dev.mise.plannotator-inbox.service; KillMode=process comes from a drop-in (no
+# mise key). While Routines are on, plannotator rewrites and enables its own unit
+# at every start; a drop-in keeps that one from starting.
+[bootstrap.services.plannotator-inbox]
+scope = "user"
+description = "Plannotator Inbox"
+command = "~/.local/share/mise/shims/plannotator inbox --no-open"
+environment = { PLANNOTATOR_DATA_DIR = "%h/.plannotator", PLANNOTATOR_INBOX_LOGIN_ITEM = "1" }
+requires_tools = true
 
 # ── reload hooks ─────────────────────────────────────────────────────────────
 # Run after `mise dot apply` or `mise dot rollback` modifies matching files.
