@@ -1,0 +1,46 @@
+# A count of a set that grows ("ships 15 widgets", "over 30 languages") is
+# stale as soon as the set changes, and nothing reminds anyone to update it.
+# Only plural nouns for growing collections match, so fixed quantities
+# ("3 retries", "2 GPUs") pass. Small spelled-out numbers ("two modes") are
+# usually fixed groupings, so words start at three. On for all Markdown.
+extends: existence
+message: "'%s' counts a set that grows and will go stale. List the items, link the source, or drop the number."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:(?:over|more than|nearly|almost|about|around|roughly|upwards of)\s+)?(?:(?<![\d.])(?!(?:19|20)\d\d\b)\d[\d,]*|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|thirty|forty|fifty|dozens of|hundreds of)\s+(?:[a-z][\w-]*\s+)?(?:widgets|rules|skills|agents|subagents|tools|commands|plugins|packages|libraries|dependencies|languages|themes|integrations|connectors|adapters|providers|backends|models|tests|test cases|checks|endpoints|apis|modules|components|extensions|features|functions|scripts|templates|examples|recipes|hooks|styles|categories|platforms|formats|presets|workflows|roles|servers|services|frameworks|entries|terms|phrases|patterns|tropes|pages|files|repos|repositories)\b'
+tests:
+  - name: flags a shipped inventory
+    input: The toolkit ships 15 widgets and 42 themes.
+    contains: personal.InventoryCount
+  - name: flags an approximate count
+    input: It supports over 30 languages.
+    contains: personal.InventoryCount
+  - name: flags a count with an adjective
+    input: The repository contains 27 bundled skills.
+    contains: personal.InventoryCount
+  - name: flags a spelled-out count
+    input: This adds three features to the client.
+    contains: personal.InventoryCount
+  - name: flags a thousands separator
+    input: The index holds 1,200 entries.
+    contains: personal.InventoryCount
+  - name: leaves fixed quantities alone
+    input: The client makes 3 retries and requires 2 GPUs.
+    want: ''
+  - name: leaves a small spelled-out grouping alone
+    input: The two modes are batch and stream.
+    want: ''
+  - name: leaves a version alone
+    input: Install Python 3 before running anything.
+    want: ''
+  - name: leaves a dotted version alone
+    input: Pi 1.4.0 packages skills, and version 2.3.0 checks the stop reason.
+    want: ''
+  - name: leaves a threshold or version-plus alone
+    input: Ask before a change touching 3+ files, and avoid Java 17+ features.
+    want: ''
+  - name: leaves a year alone
+    input: The list mixes papers with 2026 entries from leaderboards.
+    want: ''

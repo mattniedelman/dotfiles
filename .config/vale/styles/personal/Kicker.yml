@@ -1,0 +1,18 @@
+# tropes.fyi "Here's the kicker": false-suspense transitions.
+extends: existence
+message: "'%s' promises a reveal. Just say it."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - 'here(?:[''\x{2019}]s| is) (?:the (?:kicker|catch|thing|twist|rub|deal|trick|secret|truth)|what (?:most people|nobody|everyone|people) (?:miss|misses|get wrong|gets wrong|don[''\x{2019}]t|doesn[''\x{2019}]t))'
+tests:
+  - name: flags the kicker
+    input: But here's the catch.
+    contains: personal.Kicker
+  - name: flags what most people miss
+    input: Here's what most people miss about caching.
+    contains: personal.Kicker
+  - name: leaves here is the file alone
+    input: Here is the config file.
+    want: ''

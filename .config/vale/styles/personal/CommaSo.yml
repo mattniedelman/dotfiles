@@ -1,0 +1,17 @@
+# Tejas Kumar's rule, verbatim pattern: https://tej.as/blog/please-stop-the-slop
+extends: existence
+message: "Comma before 'so' ('%s'). Start a new sentence with So, or drop the comma."
+link: https://tej.as/blog/please-stop-the-slop
+level: warning
+ignorecase: true
+nonword: true
+raw:
+  - '[\w)"\x{201D}''\x{2019}%*_]\s*,\s+so\s+(?!far\b|much\b|many\b|long\b|that\b|good\b|to\s+speak\b)'
+tests:
+  - name: flags a comma before so
+    input: The cache was cold, so the first call was slow.
+    contains: personal.CommaSo
+  - name: allows so far, so that, and sentence-initial So
+    input: |
+      It works, so far. We cached it, so that reads are fast. So it ships.
+    want: ''

@@ -1,0 +1,33 @@
+# tropes.fyi "Reasoning leak" and Claudisms "False-modest asides": narrating the
+# writer's own care instead of just writing carefully.
+extends: existence
+message: "'%s' narrates the writer's intent. Cut it and say the thing."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - 'I want to be (?:exact|precise|clear|careful|honest|explicit|upfront) (?:about|here|that)'
+  - '(?:worth|important) (?:being|to be) (?:precise|exact|clear|careful) about'
+  - 'I should be clear that'
+  - 'let me be (?:clear|precise|honest|explicit|upfront)'
+  - 'with (?:appropriate|the usual|all the usual) caveats'
+  # Narrated next steps (writing-whip "Reasoning leak"). "Let me know" is not matched.
+  - 'let me (?:check|look|start|first|verify|confirm|dig|investigate|examine|take a look|walk through)'
+  - '(?:first|next|now),? I(?:[''\x{2019}]ll| will) (?:check|look|start|verify|confirm|read|run|walk through)'
+  - 'I[''\x{2019}]?m going to (?:check|look at|start by|walk through|verify|confirm)'
+tests:
+  - name: flags narrated next steps
+    input: Let me check the config first, then I will update the cache.
+    contains: personal.ReasoningLeak
+  - name: flags an announced next step
+    input: Next, I'll verify the cache size.
+    contains: personal.ReasoningLeak
+  - name: leaves let me know alone
+    input: Let me know if the cache size looks wrong.
+    want: ''
+  - name: flags a reasoning leak
+    input: I want to be exact about my own role here.
+    contains: personal.ReasoningLeak
+  - name: leaves a plain statement alone
+    input: I wrote the migration; Sam reviewed it.
+    want: ''

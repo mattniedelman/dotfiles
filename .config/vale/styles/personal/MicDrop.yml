@@ -1,0 +1,28 @@
+# A verdict delivered as a standalone punchline: "Measured, not assumed." or
+# "This distinction matters." Inspired by the vale-ai-tells MicDrop rule (MIT),
+# narrowed to the two forms that were tells in a hit-by-hit review. Terse status
+# fragments ("No defect.", "Not filed.") are fine in reports and pass.
+extends: existence
+message: "'%s' is a mic-drop. Fold the point into the sentence it concludes."
+level: warning
+scope: sentence
+nonword: true
+tokens:
+  - '^[A-Z][a-z]+, not [a-z]+\.$'
+  - '^This (?:distinction|difference|detail|nuance|part|point) matters\.$'
+tests:
+  - name: flags a participle contrast
+    input: The cache hit rate is 94 percent. Measured, not assumed.
+    contains: personal.MicDrop
+  - name: flags an irregular participle
+    input: The chart was never exercised end to end. Rendered, not run.
+    contains: personal.MicDrop
+  - name: flags a distinction verdict
+    input: This distinction matters. Retrieval decides what appears.
+    contains: personal.MicDrop
+  - name: leaves a terse status fragment alone
+    input: The secret uses the same name as the code. No defect.
+    want: ''
+  - name: leaves a contrast inside a longer sentence alone
+    input: The result was measured, not assumed, on all six call sites.
+    want: ''

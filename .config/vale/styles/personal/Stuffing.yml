@@ -1,0 +1,22 @@
+# Three or more hashtags in a row (avoid-ai-writing "Hashtag stuffing"). Stacked
+# hyphenated compounds are not checked here: in technical text they are mostly names
+# ("tau-bench, swe-bench, terminal-bench"); the stock marketing ones are in Promotional.
+extends: existence
+message: "'%s' stacks decoration. Keep the one that carries information."
+level: warning
+nonword: true
+tokens:
+  - '#[A-Za-z][\w-]*\s+#[A-Za-z][\w-]*\s+#[A-Za-z][\w-]*'
+tests:
+  - name: flags hashtag stuffing
+    input: "We shipped the cache. #caching #performance #devops"
+    contains: personal.Stuffing
+  - name: leaves a list of hyphenated names alone
+    input: It runs tau-bench, swe-bench, and terminal-bench.
+    want: ''
+  - name: leaves one hashtag alone
+    input: "Filed under #caching."
+    want: ''
+  - name: leaves an issue reference alone
+    input: "Fixed in #123 and #124."
+    want: ''

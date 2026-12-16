@@ -1,4 +1,12 @@
-# Installed by `vale sync` from the pinned Packages in .vale.ini.
+# Installed by `vale sync` from the Packages in .vale.ini.
+styles/.vale-config/
+styles/AvoidAIWriting/
 styles/Google/
+styles/Prompts/
+styles/Readability/
+styles/ai-tells/
+styles/alex/
+styles/neighbor/
 styles/proselint/
+styles/write-good/
 native/

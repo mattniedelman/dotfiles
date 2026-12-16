@@ -1,0 +1,16 @@
+# tropes.fyi "Superficial analyses": an -ing tail that injects significance.
+extends: existence
+message: "'%s' tacks on significance. Cut it or state the actual effect."
+link: https://tropes.fyi/tropes-md
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - ',\s+(?:highlighting|underscoring|reflecting|showcasing|emphasi[sz]ing|cementing|solidifying|reinforcing|signal(?:l)?ing|illustrating|demonstrating|contributing to) (?:its|the|their|a|an|how|his|her)\b'
+tests:
+  - name: flags an -ing tail
+    input: The station opened in 1990, highlighting its enduring legacy.
+    contains: personal.ShallowAnalysis
+  - name: leaves a plain clause alone
+    input: The station opened in 1990 and closed in 2004.
+    want: ''

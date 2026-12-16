@@ -1,0 +1,42 @@
+# tropes.fyi "Promotional language" and "Grandiose stakes inflation"; Claudisms
+# "Hyping", "Vague stakes-gesturing", and "Visibility framings".
+extends: existence
+message: "'%s' sells instead of describing. Say what it does."
+link: https://tropes.fyi/tropes-md
+level: warning
+ignorecase: true
+tokens:
+  - 'unprecedented'
+  - 'all-in-one'
+  - 'world-class'
+  - '(?:blazing|lightning)[- ]fast'
+  - '(?:battle|road|time)-tested'
+  - '(?:production|enterprise|future)-(?:ready|grade|proof)'
+  - '(?:developer|user)-friendly'
+  - 'game[- ]changer'
+  - 'best-in-class'
+  - 'next-level'
+  - 'supercharges?'
+  - 'elevates? (?:every|your|the)'
+  - 'unlocks? (?:new|unprecedented|the full|real)'
+  - '(?:fundamentally|forever|radically) (?:change|changes|reshape|reshapes|transform|transforms|redefine|redefines|alter|alters)'
+  - '(?:reshape|reshapes|redefine|redefines|revolutioni[sz]e|revolutioni[sz]es) (?:how we|the way we|everything|the future)'
+  - 'the reckoning (?:is coming|will come)'
+  - 'the (?:question|conversation) is (?:coming|going to happen)'
+  - '(?:will|is going to) (?:become|get|be) (?:harder|impossible) to ignore'
+tests:
+  - name: flags a stock marketing compound
+    input: It is a battle-tested, production-ready cache.
+    contains: personal.Promotional
+  - name: flags blazing-fast
+    input: Experience blazing-fast caching.
+    contains: personal.Promotional
+  - name: flags promotional copy
+    input: An all-in-one solution that unlocks unprecedented productivity.
+    contains: ["'all-in-one'", "'unlocks unprecedented'"]
+  - name: flags stakes inflation
+    input: This will fundamentally reshape how we think about builds.
+    contains: personal.Promotional
+  - name: leaves a description alone
+    input: The tool runs the tests and posts a summary.
+    want: ''

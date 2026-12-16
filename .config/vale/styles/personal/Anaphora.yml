@@ -1,0 +1,14 @@
+# tropes.fyi "Anaphora abuse".
+extends: script
+message: "Three or more sentences in a row open the same way. Vary or merge them."
+link: https://tropes.fyi/tropes-md
+level: warning
+scope: paragraph
+script: Anaphora.tengo
+tests:
+  - name: flags a repeated opener
+    input: They assume users will pay. They assume developers will build. They assume ecosystems will emerge.
+    contains: personal.Anaphora
+  - name: allows two in a row
+    input: They assume users will pay. They assume developers will build. Neither is likely.
+    want: ''

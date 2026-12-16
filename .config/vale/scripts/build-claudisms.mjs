@@ -11,9 +11,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = JSON.parse(readFileSync(join(root, "sources/claudisms.json"), "utf8"));
 const out = join(root, "styles/Claudisms");
 
-// Entries covered elsewhere (Matt.Ascii, other Matt rules) or not a literal phrase.
-// The two shape entries quote fragments that can never match prose; Matt.CrownCloser and
-// Matt.Formatting cover those shapes.
+// Entries covered elsewhere (personal.Ascii, other personal rules) or not a literal phrase.
+// The two shape entries quote fragments that can never match prose; personal.CrownCloser and
+// personal.Formatting cover those shapes.
 const SKIP_IDS = new Set(["em-dashes", "emojis",
   "ending-with-a-one-liner-close-that-restates-t", "bold-term-explanation-sentence-list-format"]);
 // Entries whose phrases have a common literal meaning in technical writing:
@@ -58,7 +58,7 @@ const skipped = [];
 for (const t of src.terms) {
   if (SKIP_IDS.has(t.id)) { skipped.push(`${t.id} (covered elsewhere)`); continue; }
   // An entry whose `display` quotes nothing describes a shape ("Stacked staccato sentences"),
-  // which Matt rules handle by hand; quoted entries list literal phrases in `aliases`.
+  // which personal rules handle by hand; quoted entries list literal phrases in `aliases`.
   if (!quoted(t.display).length) { skipped.push(`${t.id} (describes a shape, not a phrase)`); continue; }
   const aliases = t.aliases.map(clean).filter(Boolean);
   // Tiers: listed AI vocabulary warns; a bare word ("shape", "lives") is banned only as a

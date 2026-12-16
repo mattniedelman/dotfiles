@@ -1,0 +1,14 @@
+# tropes.fyi "Title case headings". Use sentence case.
+extends: capitalization
+message: "'%s' should be in sentence case."
+link: https://tropes.fyi/tropes-md
+level: suggestion
+scope: heading
+match: $sentence
+tests:
+  - name: flags title case
+    input: '## Understanding The Impact Of Modern Technology'
+    contains: personal.TitleCase
+  - name: allows sentence case
+    input: '## Understanding the impact of modern technology'
+    want: ''

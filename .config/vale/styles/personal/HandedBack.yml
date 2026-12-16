@@ -1,0 +1,17 @@
+# "The reply opens by handing you your own question back", per
+# https://tej.as/blog/please-stop-the-slop ("For a side project like yours,").
+extends: existence
+message: "'%s' hands the question back. Start with the answer."
+link: https://tej.as/blog/please-stop-the-slop
+level: warning
+ignorecase: true
+tokens:
+  - 'for an? (?:[\w-]+ ){0,3}like yours'
+  - 'in (?:a )?(?:case|situation|setup) like yours'
+tests:
+  - name: flags the post's example
+    input: For a side project like yours, use SQLite.
+    contains: personal.HandedBack
+  - name: leaves a plain opener alone
+    input: Use SQLite for the side project.
+    want: ''

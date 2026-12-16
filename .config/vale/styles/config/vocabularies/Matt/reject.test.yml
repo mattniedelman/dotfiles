@@ -1,0 +1,537 @@
+# Project cases for reject.txt: run through .vale.ini, so they assert only on
+# Vale.Avoid and ignore other styles' alerts.
+
+- name: 'flags a British spelling in a link label'
+  input: 'Read the [colour guide](https://example.com/guide).'
+  contains: Vale.Avoid
+
+- name: 'flags a British spelling in scare quotes'
+  input: 'The so-called "colour" fix is wrong.'
+  contains: Vale.Avoid
+
+- name: 'flags prose colour after a vale on'
+  input: |
+    <!-- vale off -->
+    The colour of the cache is red.
+    <!-- vale on -->
+
+    The colour of the cache is red.
+  contains: Vale.Avoid
+
+- name: 'flags labour costs as context'
+  input: 'Labour costs dominate the cache budget.'
+  contains: Vale.Avoid
+
+- name: 'leaves a British spelling inside vale off and on'
+  input: |
+    <!-- vale off -->
+    The colour of the cache is red.
+    <!-- vale on -->
+  absent: Vale.Avoid
+
+- name: 'leaves American counterparts'
+  input: 'The color, behavior, center, and analyze steps are fine.'
+  absent: Vale.Avoid
+
+- name: 'leaves more American counterparts'
+  input: 'We optimize, organize, label, and model the cache.'
+  absent: Vale.Avoid
+
+- name: 'leaves labeled and labor'
+  input: 'The cache entries are labeled, and labor costs are low.'
+  absent: Vale.Avoid
+
+- name: 'leaves Denise, anise, advise, exercise, and promise'
+  input: 'Denise will advise on the exercise and promise of anise.'
+  absent: Vale.Avoid
+
+- name: 'leaves revise, surprise, and compromise'
+  input: 'We revise the plan, note the surprise, and accept a compromise.'
+  absent: Vale.Avoid
+
+- name: 'leaves dialogue, monologue, analogue, and catalogue'
+  input: 'The monologue and dialogue use an analogue catalogue.'
+  absent: Vale.Avoid
+
+- name: 'leaves contour, glamour, and genre'
+  input: 'The contour of the glamour genre is clear.'
+  absent: Vale.Avoid
+
+- name: 'leaves advice, device, and devise'
+  input: 'The advice is to devise a device for the cache.'
+  absent: Vale.Avoid
+
+- name: 'leaves dialogue, analyses, and organism'
+  input: 'The dialogue analyses the organism.'
+  absent: Vale.Avoid
+
+- name: 'leaves American favor, flavor, honor, humor, and neighbor'
+  input: 'Our favorite flavor, honor, humor, and neighbor stay in American form.'
+  absent: Vale.Avoid
+
+- name: 'leaves American odor, rumor, fiber, liter, and meter'
+  input: 'The odor, rumor, fiber, liter, and meter are American.'
+  absent: Vale.Avoid
+
+- name: 'leaves American centering, defense, offense, license, and practice'
+  input: 'The centering, defense, offense, license, and practice are American.'
+  absent: Vale.Avoid
+
+- name: 'leaves American realize, recognize, normalize, and initialize'
+  input: 'We realize, recognize, normalize, and initialize the cache.'
+  absent: Vale.Avoid
+
+- name: 'leaves American organization and optimization'
+  input: 'The organization owns the optimization work.'
+  absent: Vale.Avoid
+
+- name: 'leaves American traveled, traveling, canceled, and canceling'
+  input: 'The cache traveled, is traveling, was canceled, and is canceling.'
+  absent: Vale.Avoid
+
+- name: 'leaves American enrollment and fulfillment'
+  input: 'The enrollment and fulfillment of the cache order are done.'
+  absent: Vale.Avoid
+
+- name: 'leaves the Labour Party and Fibre Channel names'
+  input: 'The Labour Party and Fibre Channel are named.'
+  absent: Vale.Avoid
+
+- name: 'leaves identifiers'
+  input: 'Set colour_mode and behaviourFlag in the config.'
+  absent: Vale.Avoid
+
+- name: 'leaves code spans'
+  input: 'Run `set colour` and `analyse --fast` in the shell.'
+  absent: Vale.Avoid
+
+- name: 'leaves code spans with new words'
+  input: 'Run `set fibre` and `realise --fast` in the shell.'
+  absent: Vale.Avoid
+
+- name: 'leaves a path'
+  input: 'Edit config/colour/theme.yml before the build.'
+  absent: Vale.Avoid
+
+- name: 'leaves a path with new words'
+  input: 'Edit config/honour/humour.yml before the build.'
+  absent: Vale.Avoid
+
+- name: 'leaves a URL'
+  input: 'See https://example.com/colour/guide for details.'
+  absent: Vale.Avoid
+
+- name: 'leaves a URL with new words'
+  input: 'See https://example.com/honour/rumour for details.'
+  absent: Vale.Avoid
+
+- name: 'leaves a link destination'
+  input: 'See [the guide](https://example.com/colour-guide).'
+  absent: Vale.Avoid
+
+- name: 'leaves a link destination with new words'
+  input: 'See [the guide](https://example.com/neighbour-odour).'
+  absent: Vale.Avoid
+
+- name: 'leaves metre, practise, and Fibre Channel inside vale off and on'
+  input: |
+    <!-- vale off -->
+    The metre and practise notes name Fibre Channel.
+    <!-- vale on -->
+  absent: Vale.Avoid
+
+- name: 'colour -> color'
+  input: 'colour'
+  contains: "1:1:Vale.Avoid:Avoid using 'colour'."
+
+- name: 'colours -> colors'
+  input: 'colours'
+  contains: "1:1:Vale.Avoid:Avoid using 'colours'."
+
+- name: 'coloured -> colored'
+  input: 'coloured'
+  contains: "1:1:Vale.Avoid:Avoid using 'coloured'."
+
+- name: 'colouring -> coloring'
+  input: 'colouring'
+  contains: "1:1:Vale.Avoid:Avoid using 'colouring'."
+
+- name: 'behaviour -> behavior'
+  input: 'behaviour'
+  contains: "1:1:Vale.Avoid:Avoid using 'behaviour'."
+
+- name: 'behaviours -> behaviors'
+  input: 'behaviours'
+  contains: "1:1:Vale.Avoid:Avoid using 'behaviours'."
+
+- name: 'behavioural -> behavioral'
+  input: 'behavioural'
+  contains: "1:1:Vale.Avoid:Avoid using 'behavioural'."
+
+- name: 'centre -> center'
+  input: 'centre'
+  contains: "1:1:Vale.Avoid:Avoid using 'centre'."
+
+- name: 'centres -> centers'
+  input: 'centres'
+  contains: "1:1:Vale.Avoid:Avoid using 'centres'."
+
+- name: 'centred -> centered'
+  input: 'centred'
+  contains: "1:1:Vale.Avoid:Avoid using 'centred'."
+
+- name: 'analyse -> analyze'
+  input: 'analyse'
+  contains: "1:1:Vale.Avoid:Avoid using 'analyse'."
+
+- name: 'analysed -> analyzed'
+  input: 'analysed'
+  contains: "1:1:Vale.Avoid:Avoid using 'analysed'."
+
+- name: 'analysing -> analyzing'
+  input: 'analysing'
+  contains: "1:1:Vale.Avoid:Avoid using 'analysing'."
+
+- name: 'optimise -> optimize'
+  input: 'optimise'
+  contains: "1:1:Vale.Avoid:Avoid using 'optimise'."
+
+- name: 'optimised -> optimized'
+  input: 'optimised'
+  contains: "1:1:Vale.Avoid:Avoid using 'optimised'."
+
+- name: 'optimises -> optimizes'
+  input: 'optimises'
+  contains: "1:1:Vale.Avoid:Avoid using 'optimises'."
+
+- name: 'optimising -> optimizing'
+  input: 'optimising'
+  contains: "1:1:Vale.Avoid:Avoid using 'optimising'."
+
+- name: 'organise -> organize'
+  input: 'organise'
+  contains: "1:1:Vale.Avoid:Avoid using 'organise'."
+
+- name: 'organised -> organized'
+  input: 'organised'
+  contains: "1:1:Vale.Avoid:Avoid using 'organised'."
+
+- name: 'organises -> organizes'
+  input: 'organises'
+  contains: "1:1:Vale.Avoid:Avoid using 'organises'."
+
+- name: 'organising -> organizing'
+  input: 'organising'
+  contains: "1:1:Vale.Avoid:Avoid using 'organising'."
+
+- name: 'labelled -> labeled'
+  input: 'labelled'
+  contains: "1:1:Vale.Avoid:Avoid using 'labelled'."
+
+- name: 'labelling -> labeling'
+  input: 'labelling'
+  contains: "1:1:Vale.Avoid:Avoid using 'labelling'."
+
+- name: 'modelled -> modeled'
+  input: 'modelled'
+  contains: "1:1:Vale.Avoid:Avoid using 'modelled'."
+
+- name: 'modelling -> modeling'
+  input: 'modelling'
+  contains: "1:1:Vale.Avoid:Avoid using 'modelling'."
+
+- name: 'labour -> labor'
+  input: 'labour'
+  contains: "1:1:Vale.Avoid:Avoid using 'labour'."
+
+- name: 'labours -> labors'
+  input: 'labours'
+  contains: "1:1:Vale.Avoid:Avoid using 'labours'."
+
+- name: 'laboured -> labored'
+  input: 'laboured'
+  contains: "1:1:Vale.Avoid:Avoid using 'laboured'."
+
+- name: 'labouring -> laboring'
+  input: 'labouring'
+  contains: "1:1:Vale.Avoid:Avoid using 'labouring'."
+
+- name: 'favour -> favor'
+  input: 'favour'
+  contains: "1:1:Vale.Avoid:Avoid using 'favour'."
+
+- name: 'favours -> favors'
+  input: 'favours'
+  contains: "1:1:Vale.Avoid:Avoid using 'favours'."
+
+- name: 'favoured -> favored'
+  input: 'favoured'
+  contains: "1:1:Vale.Avoid:Avoid using 'favoured'."
+
+- name: 'favouring -> favoring'
+  input: 'favouring'
+  contains: "1:1:Vale.Avoid:Avoid using 'favouring'."
+
+- name: 'favourite -> favorite'
+  input: 'favourite'
+  contains: "1:1:Vale.Avoid:Avoid using 'favourite'."
+
+- name: 'favourites -> favorites'
+  input: 'favourites'
+  contains: "1:1:Vale.Avoid:Avoid using 'favourites'."
+
+- name: 'flavour -> flavor'
+  input: 'flavour'
+  contains: "1:1:Vale.Avoid:Avoid using 'flavour'."
+
+- name: 'flavours -> flavors'
+  input: 'flavours'
+  contains: "1:1:Vale.Avoid:Avoid using 'flavours'."
+
+- name: 'flavoured -> flavored'
+  input: 'flavoured'
+  contains: "1:1:Vale.Avoid:Avoid using 'flavoured'."
+
+- name: 'flavouring -> flavoring'
+  input: 'flavouring'
+  contains: "1:1:Vale.Avoid:Avoid using 'flavouring'."
+
+- name: 'honour -> honor'
+  input: 'honour'
+  contains: "1:1:Vale.Avoid:Avoid using 'honour'."
+
+- name: 'honours -> honors'
+  input: 'honours'
+  contains: "1:1:Vale.Avoid:Avoid using 'honours'."
+
+- name: 'honoured -> honored'
+  input: 'honoured'
+  contains: "1:1:Vale.Avoid:Avoid using 'honoured'."
+
+- name: 'honouring -> honoring'
+  input: 'honouring'
+  contains: "1:1:Vale.Avoid:Avoid using 'honouring'."
+
+- name: 'humour -> humor'
+  input: 'humour'
+  contains: "1:1:Vale.Avoid:Avoid using 'humour'."
+
+- name: 'humours -> humors'
+  input: 'humours'
+  contains: "1:1:Vale.Avoid:Avoid using 'humours'."
+
+- name: 'humoured -> humored'
+  input: 'humoured'
+  contains: "1:1:Vale.Avoid:Avoid using 'humoured'."
+
+- name: 'humouring -> humoring'
+  input: 'humouring'
+  contains: "1:1:Vale.Avoid:Avoid using 'humouring'."
+
+- name: 'neighbour -> neighbor'
+  input: 'neighbour'
+  contains: "1:1:Vale.Avoid:Avoid using 'neighbour'."
+
+- name: 'neighbours -> neighbors'
+  input: 'neighbours'
+  contains: "1:1:Vale.Avoid:Avoid using 'neighbours'."
+
+- name: 'odour -> odor'
+  input: 'odour'
+  contains: "1:1:Vale.Avoid:Avoid using 'odour'."
+
+- name: 'odours -> odors'
+  input: 'odours'
+  contains: "1:1:Vale.Avoid:Avoid using 'odours'."
+
+- name: 'rumour -> rumor'
+  input: 'rumour'
+  contains: "1:1:Vale.Avoid:Avoid using 'rumour'."
+
+- name: 'rumours -> rumors'
+  input: 'rumours'
+  contains: "1:1:Vale.Avoid:Avoid using 'rumours'."
+
+- name: 'fibre -> fiber'
+  input: 'fibre'
+  contains: "1:1:Vale.Avoid:Avoid using 'fibre'."
+
+- name: 'fibres -> fibers'
+  input: 'fibres'
+  contains: "1:1:Vale.Avoid:Avoid using 'fibres'."
+
+- name: 'litre -> liter'
+  input: 'litre'
+  contains: "1:1:Vale.Avoid:Avoid using 'litre'."
+
+- name: 'litres -> liters'
+  input: 'litres'
+  contains: "1:1:Vale.Avoid:Avoid using 'litres'."
+
+- name: 'metre -> meter'
+  input: 'metre'
+  contains: "1:1:Vale.Avoid:Avoid using 'metre'."
+
+- name: 'metres -> meters'
+  input: 'metres'
+  contains: "1:1:Vale.Avoid:Avoid using 'metres'."
+
+- name: 'centring -> centering'
+  input: 'centring'
+  contains: "1:1:Vale.Avoid:Avoid using 'centring'."
+
+- name: 'defence -> defense'
+  input: 'defence'
+  contains: "1:1:Vale.Avoid:Avoid using 'defence'."
+
+- name: 'defences -> defenses'
+  input: 'defences'
+  contains: "1:1:Vale.Avoid:Avoid using 'defences'."
+
+- name: 'offence -> offense'
+  input: 'offence'
+  contains: "1:1:Vale.Avoid:Avoid using 'offence'."
+
+- name: 'offences -> offenses'
+  input: 'offences'
+  contains: "1:1:Vale.Avoid:Avoid using 'offences'."
+
+- name: 'licence -> license'
+  input: 'licence'
+  contains: "1:1:Vale.Avoid:Avoid using 'licence'."
+
+- name: 'licences -> licenses'
+  input: 'licences'
+  contains: "1:1:Vale.Avoid:Avoid using 'licences'."
+
+- name: 'practise -> practice'
+  input: 'practise'
+  contains: "1:1:Vale.Avoid:Avoid using 'practise'."
+
+- name: 'practised -> practiced'
+  input: 'practised'
+  contains: "1:1:Vale.Avoid:Avoid using 'practised'."
+
+- name: 'practises -> practices'
+  input: 'practises'
+  contains: "1:1:Vale.Avoid:Avoid using 'practises'."
+
+- name: 'practising -> practicing'
+  input: 'practising'
+  contains: "1:1:Vale.Avoid:Avoid using 'practising'."
+
+- name: 'realise -> realize'
+  input: 'realise'
+  contains: "1:1:Vale.Avoid:Avoid using 'realise'."
+
+- name: 'realised -> realized'
+  input: 'realised'
+  contains: "1:1:Vale.Avoid:Avoid using 'realised'."
+
+- name: 'realises -> realizes'
+  input: 'realises'
+  contains: "1:1:Vale.Avoid:Avoid using 'realises'."
+
+- name: 'realising -> realizing'
+  input: 'realising'
+  contains: "1:1:Vale.Avoid:Avoid using 'realising'."
+
+- name: 'recognise -> recognize'
+  input: 'recognise'
+  contains: "1:1:Vale.Avoid:Avoid using 'recognise'."
+
+- name: 'recognised -> recognized'
+  input: 'recognised'
+  contains: "1:1:Vale.Avoid:Avoid using 'recognised'."
+
+- name: 'recognises -> recognizes'
+  input: 'recognises'
+  contains: "1:1:Vale.Avoid:Avoid using 'recognises'."
+
+- name: 'recognising -> recognizing'
+  input: 'recognising'
+  contains: "1:1:Vale.Avoid:Avoid using 'recognising'."
+
+- name: 'normalise -> normalize'
+  input: 'normalise'
+  contains: "1:1:Vale.Avoid:Avoid using 'normalise'."
+
+- name: 'normalised -> normalized'
+  input: 'normalised'
+  contains: "1:1:Vale.Avoid:Avoid using 'normalised'."
+
+- name: 'normalises -> normalizes'
+  input: 'normalises'
+  contains: "1:1:Vale.Avoid:Avoid using 'normalises'."
+
+- name: 'normalising -> normalizing'
+  input: 'normalising'
+  contains: "1:1:Vale.Avoid:Avoid using 'normalising'."
+
+- name: 'initialise -> initialize'
+  input: 'initialise'
+  contains: "1:1:Vale.Avoid:Avoid using 'initialise'."
+
+- name: 'initialised -> initialized'
+  input: 'initialised'
+  contains: "1:1:Vale.Avoid:Avoid using 'initialised'."
+
+- name: 'initialises -> initializes'
+  input: 'initialises'
+  contains: "1:1:Vale.Avoid:Avoid using 'initialises'."
+
+- name: 'initialising -> initializing'
+  input: 'initialising'
+  contains: "1:1:Vale.Avoid:Avoid using 'initialising'."
+
+- name: 'organisation -> organization'
+  input: 'organisation'
+  contains: "1:1:Vale.Avoid:Avoid using 'organisation'."
+
+- name: 'organisations -> organizations'
+  input: 'organisations'
+  contains: "1:1:Vale.Avoid:Avoid using 'organisations'."
+
+- name: 'optimisation -> optimization'
+  input: 'optimisation'
+  contains: "1:1:Vale.Avoid:Avoid using 'optimisation'."
+
+- name: 'optimisations -> optimizations'
+  input: 'optimisations'
+  contains: "1:1:Vale.Avoid:Avoid using 'optimisations'."
+
+- name: 'travelled -> traveled'
+  input: 'travelled'
+  contains: "1:1:Vale.Avoid:Avoid using 'travelled'."
+
+- name: 'travelling -> traveling'
+  input: 'travelling'
+  contains: "1:1:Vale.Avoid:Avoid using 'travelling'."
+
+- name: 'cancelled -> canceled'
+  input: 'cancelled'
+  contains: "1:1:Vale.Avoid:Avoid using 'cancelled'."
+
+- name: 'cancelling -> canceling'
+  input: 'cancelling'
+  contains: "1:1:Vale.Avoid:Avoid using 'cancelling'."
+
+- name: 'enrolment -> enrollment'
+  input: 'enrolment'
+  contains: "1:1:Vale.Avoid:Avoid using 'enrolment'."
+
+- name: 'enrolments -> enrollments'
+  input: 'enrolments'
+  contains: "1:1:Vale.Avoid:Avoid using 'enrolments'."
+
+- name: 'fulfilment -> fulfillment'
+  input: 'fulfilment'
+  contains: "1:1:Vale.Avoid:Avoid using 'fulfilment'."
+
+- name: 'fulfilments -> fulfillments'
+  input: 'fulfilments'
+  contains: "1:1:Vale.Avoid:Avoid using 'fulfilments'."
+
+- name: 'Colour -> Color keeps capital'
+  input: 'Colour'
+  contains: "1:1:Vale.Avoid:Avoid using 'Colour'."

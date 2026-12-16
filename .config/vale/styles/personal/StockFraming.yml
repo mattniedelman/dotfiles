@@ -1,0 +1,53 @@
+# Stock openers, closers and frames (ai-writing-detector formulaic openers, generic
+# conclusions, future narrative, rhetorical questions, template phrases, launch
+# intros, crowd contrast, social calls to action, dev-blog boilerplate; tropes.fyi
+# "Excessive enumeration" and "Rapid-fire historical analogies", CC BY 4.0).
+extends: existence
+message: "'%s' is a stock frame. Replace it with the specific claim."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bin (?:the|today[''\x{2019}]s) (?:rapidly |ever-?)?(?:evolving|changing|expanding|shifting) (?:world|landscape|realm|space|field|era) of\b'
+  - '\bin (?:an?|the) (?:digital |modern )?age (?:where|of)\b'
+  - '\b(?:only time will tell|the future looks bright|one thing is (?:certain|clear)|as we (?:move|look) forward)\b'
+  - '\b(?:may|could|will|is (?:poised|set) to) become one of the most (?:important|significant|defining)\b'
+  - '\bbut what does (?:this|that|it) mean for\b'
+  - '\bso why should you care\b'
+  - '\bwhat[''\x{2019}]s next\?'
+  - '\ban? (?:big|major|huge|significant|important) step (?:towards?|forward)\b'
+  - '\bwhether you[''\x{2019}]re an? [\w-]+ or an? [\w-]+'
+  - '(?:^|(?<=[.!?]\s))Meet [A-Z][\w-]+, (?:your|the) new\b'
+  - '\bwhile (?:everyone else|others|the (?:industry|market|competition)) (?:was|were|is|are) (?:still )?(?:busy )?(?:debating|deliberating|talking|writing)\b'
+  - '\bthis one(?:[''\x{2019}]s| is) (?:well |really |definitely )?worth your time\b'
+  - '\ba must[- ](?:read|watch|listen)\b'
+  - '\bdo yourself a favou?r and\b'
+  - '\beverything from [\w-]+(?: [\w-]+){0,2} to [\w-]+'
+  - '\b(?:it just works|sane defaults|zero[- ]config(?:uration)?)\b'
+  - '(?:^|(?<=[.!?]\s))The (?:first|second|third|fourth|final) (?:reason|point|step|thing|benefit|lesson) is\b'
+  - '\b[A-Z][\w-]+ didn[''\x{2019}]t (?:build|invent|create) [A-Z][\w-]+\. [A-Z][\w-]+ didn[''\x{2019}]t\b'
+tests:
+  - name: flags a false range
+    input: We support everything from small caches to large ones.
+    contains: personal.StockFraming
+  - name: flags a formulaic opener
+    input: In the rapidly evolving world of caching, speed matters.
+    contains: personal.StockFraming
+  - name: flags a generic conclusion
+    input: Only time will tell whether the cache holds.
+    contains: personal.StockFraming
+  - name: flags a launch intro
+    input: Meet Cachely, your new favorite cache.
+    contains: personal.StockFraming
+  - name: flags dev-blog boilerplate
+    input: It just works with sane defaults.
+    contains: personal.StockFraming
+  - name: flags enumeration as prose
+    input: The first reason is speed.
+    contains: personal.StockFraming
+  - name: flags a historical analogy run
+    input: Apple didn't build Uber. Facebook didn't build Spotify.
+    contains: personal.StockFraming
+  - name: leaves a literal first step alone
+    input: Run the first step of the migration before the second.
+    want: ''

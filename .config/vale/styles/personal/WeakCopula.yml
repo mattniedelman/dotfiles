@@ -1,0 +1,34 @@
+# tropes.fyi "The 'Serves As' dodge", "Quietly and other magic adverbs" (quietly is in
+# Claudisms), "Appeal to familiarity", "Invented concept labels", "False ranges",
+# and "Where it actually lives". Suggestions: each has ordinary uses.
+extends: existence
+message: "'%s' is a common AI dodge. Check whether a plain word says it better."
+link: https://tropes.fyi/tropes-md
+level: suggestion
+ignorecase: true
+tokens:
+  - '(?:serves|served|serving|stands|stood) as (?:an?|the)'
+  - '(?:marks|represents) an? (?:pivotal|significant|major|key|turning|new|important)'
+  - 'deeply'
+  - 'fundamentally'
+  - 'remarkably'
+  - 'arguably'
+  - 'unusually well'
+  - 'a classic(?: case| example)?'
+  - 'famously'
+  - 'notoriously'
+  - 'as (?:we all|everyone) knows?'
+  - 'the [\w-]+ (?:paradox|trap|creep|divide|vacuum|inversion)'
+  - 'from [\w-]+(?: [\w-]+){0,2} to [\w-]+(?: [\w-]+){0,2} to [\w-]+'
+  - 'where (?:the |that |this )?[\w-]+ (?:actually|really|truly) lives'
+tests:
+  - name: flags serves as the
+    input: The cache serves as the main store.
+    contains: personal.WeakCopula
+  - name: flags each dodge
+    input: |
+      The building serves as a reminder. It is arguably the supervision paradox, famously so. That is where the complexity actually lives.
+    contains: ["'serves as a'", "'arguably'", "'the supervision paradox'", "'famously'", "'where the complexity actually lives'"]
+  - name: leaves plain prose alone
+    input: The building is a museum. The complexity is in the parser.
+    want: ''
