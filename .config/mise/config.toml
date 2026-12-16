@@ -261,19 +261,51 @@ run = "mise prune"
 # Started by plannotator's postinstall through systemd-run. `mise upgrade --bump`
 # installs (and runs postinstall) before it writes the new pin, and the unit runs
 # the shim, so restarting at once would start the old version again. Wait until
-# the global config selects the installed version, then restart.
+# the global config selects the installed version, then until no launched agent
+# is mid-turn (a restart ends those sessions), then restart. A turn still running
+# after 30 minutes does not hold the upgrade back.
 [tasks.plannotator-inbox-restart]
-description = "Restart the Plannotator Inbox once the config selects PLANNOTATOR_VERSION"
+description = "Restart the Plannotator Inbox once the config selects PLANNOTATOR_VERSION and it is idle"
 run = '''
 want="${PLANNOTATOR_VERSION:?}"
-for _ in $(seq 360); do
-  if [ "$(mise current github:backnotprop/plannotator)" = "$want" ]; then
-    exec systemctl --user try-restart dev.mise.plannotator-inbox.service
+deadline=$(( $(date +%s) + 1800 ))
+until [ "$(mise current github:backnotprop/plannotator)" = "$want" ]; do
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    echo "plannotator $want was never selected by the config; Inbox not restarted" >&2
+    exit 1
   fi
   sleep 5
 done
-echo "plannotator $want was never selected by the config; Inbox not restarted" >&2
-exit 1
+deadline=$(( $(date +%s) + 1800 ))
+until mise run plannotator-inbox-idle; do
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    echo "launched agents still mid-turn after 30m; restarting the Inbox anyway" >&2
+    break
+  fi
+  sleep 15
+done
+exec systemctl --user try-restart dev.mise.plannotator-inbox.service
+'''
+
+# Exits 0 when no Inbox-launched agent session is mid-turn. Reads the Inbox's
+# own (undocumented) window API; when that fails, it warns and counts as idle,
+# so an API change cannot block every later restart.
+[tasks.plannotator-inbox-idle]
+description = "Succeed when no Plannotator Inbox-launched agent is mid-turn"
+run = '''
+url=$(plannotator inbox status --json | jq -er 'select(.running) | .url') || {
+  echo "plannotator-inbox-idle: Inbox not running; counting as idle" >&2
+  exit 0
+}
+busy=$(curl -fsS -m 10 "${url}api/inbox/threads" |
+  jq -e '[.agents[].agents[] | select(.launch != null and .state == "working")] | length') || {
+  echo "plannotator-inbox-idle: could not read agent states from ${url}; counting as idle" >&2
+  exit 0
+}
+if [ "$busy" -gt 0 ]; then
+  echo "plannotator-inbox-idle: $busy launched agent(s) mid-turn" >&2
+  exit 1
+fi
 '''
 
 # ── dotfiles repo ────────────────────────────────────────────────────────────
@@ -612,6 +644,10 @@ description = "Plannotator Inbox"
 command = "~/.local/share/mise/shims/plannotator inbox --no-open"
 environment = { PLANNOTATOR_DATA_DIR = "%h/.plannotator", PLANNOTATOR_INBOX_LOGIN_ITEM = "1" }
 requires_tools = true
+# Hold restarts that `mise bootstrap` makes while a launched agent is mid-turn.
+# restart_when cannot restart anyway on timeout: "skip" leaves the old
+# definition running and the next apply tries again.
+restart_when = { run = "mise run plannotator-inbox-idle", timeout = "30m", on_timeout = "skip" }
 
 # ── reload hooks ─────────────────────────────────────────────────────────────
 # Run after `mise dot apply` or `mise dot rollback` modifies matching files.
