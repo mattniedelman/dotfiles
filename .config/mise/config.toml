@@ -513,7 +513,6 @@ phase = "pre-packages"
 "~/.omp" = { mode = "symlink-each" }
 "~/.profile" = { mode = "symlink" }
 "~/.ripgreprc" = { mode = "symlink" }
-"~/.vale.ini" = {}
 
 # ── systemd user services (replaces chezmoi-placed unit files) ──────────────
 
@@ -675,10 +674,10 @@ chmod 600 ~/.ssh/authorized_keys
 # ── bootstrap verification task ──────────────────────────────────────────────
 
 # Runs on every `mise bootstrap`, so each step must be safe to repeat. vale sync
-# installs the Google and proselint styles pinned in ~/.config/vale/.vale.ini;
-# without them Vale fails on every Markdown file.
+# installs the packages listed in ~/.config/vale/.vale.ini; without them Vale
+# fails on every Markdown file.
 [tasks.bootstrap]
-description = "Install pinned Vale packages and verify the bootstrap"
+description = "Install Vale packages and verify the bootstrap"
 run = [
   "mise exec -- vale sync --config ~/.config/vale/.vale.ini",
   "mise doctor",
