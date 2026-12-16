@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "vale": {
+      "command": "/home/matt-niedelman/.local/share/mise/shims/vale-ls",
+      "args": [],
+      "fileTypes": [".md", ".markdown"],
+      "languageId": "markdown",
+      "rootMarkers": ["."],
+      "initOptions": {
+        "installVale": false,
+        "syncOnStartup": false,
+        "noGlobal": false,
+        "configPath": "",
+        "lintOnChange": true,
+        "debounceMs": 300,
+        "showMetrics": false
+      }
+    }
+  }
+}
