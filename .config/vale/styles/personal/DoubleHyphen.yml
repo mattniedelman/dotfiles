@@ -1,0 +1,20 @@
+# Replaces ai-tells.DoubleHyphen, whose message asks for a real em dash, which
+# personal.Ascii bans. Same detection, with fixes that satisfy both rules and the
+# writing-whip skill's ban on dashed asides. Inline code is not checked, so a
+# backticked flag such as `--base` passes.
+extends: existence
+message: "Double hyphen '%s'. Rewrite the dash as a period, comma, or parentheses, or backtick a CLI flag."
+level: warning
+nonword: true
+tokens:
+  - '--'
+tests:
+  - name: flags a dashed aside
+    input: The fix -- a small one -- landed today.
+    contains: personal.DoubleHyphen
+  - name: flags a bare CLI flag
+    input: Merge with --no-ff to keep the topology.
+    contains: personal.DoubleHyphen
+  - name: allows a backticked flag
+    input: Merge with `--no-ff` to keep the topology.
+    want: ''

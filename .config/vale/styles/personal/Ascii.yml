@@ -1,5 +1,5 @@
 extends: existence
-message: "Use ASCII punctuation instead of '%s' (--, straight quotes, ...)."
+message: "Use ASCII punctuation instead of '%s': straight quotes, '...', and a rewrite instead of a dash."
 level: error
 nonword: true
 tokens:
