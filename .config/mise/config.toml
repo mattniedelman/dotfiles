@@ -497,11 +497,12 @@ phase = "pre-packages"
 "~/.config/nvim" = { mode = "symlink-each", manifest = "git" }
 "~/.config/ohmyposh" = { mode = "copy" }
 "~/.config/ohmyposh/claude.json" = { mode = "track" }
+"~/.config/ruff/ruff.toml" = { mode = "track" }
+# Drop-ins for the mise-managed Plannotator Inbox (see the unit below)
+"~/.config/systemd/user/dev.mise.plannotator-inbox.service.d/kill-mode.conf" = { mode = "symlink" }
 # ~/.config/systemd/user — template services that can't be expressed in
 # [bootstrap.linux.systemd.units] (instantiated template, no WantedBy)
 "~/.config/systemd/user/notify-rclone-failure@.service" = { mode = "symlink" }
-# Drop-ins for the mise-managed Plannotator Inbox (see the unit below)
-"~/.config/systemd/user/dev.mise.plannotator-inbox.service.d/kill-mode.conf" = { mode = "symlink" }
 "~/.config/systemd/user/plannotator-inbox.service.d/mise-managed.conf" = { mode = "symlink" }
 "~/.config/television" = { mode = "symlink" }
 "~/.config/vale" = {}
