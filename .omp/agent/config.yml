@@ -10,10 +10,10 @@ modelRoles:
   default: litellm/us.anthropic.claude-opus-5-5:medium
   slow: litellm/us.anthropic.claude-opus-5-5:high
   plan: litellm/us.anthropic.claude-opus-5-5:high
-  web: web/public
+  web: web/parallel
   judge: litellm/us.anthropic.claude-haiku-5-5
-  task: litellm/us.amazon.ergo-1.0:medium
-  advisor: litellm/us.anthropic.claude-opus-5-5:medium
+  task: litellm/us.anthropic.gpt-6.1-terra
+  advisor: litellm/us.openai.gpt-6.1-sol:high
   commit: "@smol:low"
   tiny: "@smol:low"
   widget: "@smol:low"
@@ -26,6 +26,8 @@ hindsight:
   scoping: per-project-tagged
   globalScope: true
   bankId: omp
+  mentalModelMaxTokens: 1000
+  autoRetain: true
 tools:
   approvalMode: yolo
   approval:
@@ -110,6 +112,7 @@ read:
 lsp:
   formatOnWrite: false
   diagnosticsOnEdit: true
+  requestTimeout: 30
 bashInterceptor:
   enabled: false
 astGrep:
@@ -149,6 +152,7 @@ task:
   steps: false
   maxRuntimeMs: 1800000
   crossInstance: true
+  perCallModel: on
 theme:
   dark: dark-arctic
 symbolPreset: unicode
@@ -172,8 +176,10 @@ isolation:
 retry:
   fallbackChains:
     web:
+      - web/exa
+      - web/firecrawl
+      - web/keenable
       - web/duckduckgo
-      - web/startpage
   maxRetries: 3
   maxDelayMs: 30000
   modelFallback: false
@@ -207,3 +213,4 @@ python:
   kernelMode: session
 ratchet:
   enabled: true
+extendedContext: true
