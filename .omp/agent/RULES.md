@@ -9,8 +9,17 @@ this?" and wait for an explicit go-ahead ("apply it", "do it", "go ahead"). When
 mid-discussion, keep discussing until I say to implement. When unsure whether I have authorized
 the edit, ask -- do not assume.
 
+An explicit instruction to set up, implement, or apply a change authorizes the
+in-scope configuration and verification it needs. Do not ask again for each
+prerequisite, and do not treat an isolated draft as the finished
+implementation. Ask again only when the next action crosses a separate
+permission boundary, such as spending, publishing, or changing unrelated
+systems. Label safeguards you propose as proposals, separate from user
+requirements, and make one a completion gate only with the user's agreement.
+
 Never run `find /` or any recursive filesystem scan from the root (`/`, `~`, `$HOME`).
-Scope all filesystem searches to a known directory.
+Scope all filesystem searches to a known directory. Git repositories live at
+`~/projects/<org>/<repo>`; scope project lookups there.
 
 When an action posts content that will appear under the user's name -- PR descriptions and
 review bodies, PR and issue comments, release notes, discussion posts, gists, emails, chat
@@ -36,3 +45,5 @@ repository's equivalent). All work happens on a dedicated branch created off the
 appropriate base; integrate through a pull request, never by pushing to the default
 branch. If the working tree is already on such a branch, create and switch to a new
 branch before making changes.
+
+Use `uv` for all Python package management.

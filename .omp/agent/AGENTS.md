@@ -1,168 +1,89 @@
-# omp configuration
+# Global instructions for the main session
+
+Subagents do not receive this file. When you delegate, copy into the assignment
+any rule below that the subagent's slice depends on.
+
+## Final message
+
+Never mention the advisor or its advice in output to me.
+The advisor injects advice mid-turn, before the turn returns to me, and I do not
+see it or any other intermediate step.
+Write the final message of each turn for a reader who saw only my last message
+and this reply: state the current conclusions in full, without referring to
+corrections, earlier drafts, or tool output I never saw.
 
 ## Writing
 
-All output follows the `writing-whip` skill (source: https://tropes.fyi/whip):
-chat replies, commit messages, docs, comments, PR and issue text, and Inbox messages.
-Load skill://writing-whip once per session and check each output against it
-before sending.
-Its rule against unrequested verification does not override the verification
-requirements in this file. Required checks still run.
+Load skill://writing-whip once per session and check all prose against it
+before sending: chat replies, commit messages, docs, code comments, PR and
+issue text, and Inbox messages. Checks that omp or this file require, and
+commentary I ask for in a walkthrough, take precedence over its restrictions.
 
-## Workflows
+When I ask you to walk through or demonstrate a workflow, explain it step by
+step with commentary, and run commands only if I ask.
 
-When asked to walk through or demonstrate a workflow,
-explain it step by step with commentary.
-Do not start running commands to explore the codebase unless explicitly asked to.
+## Debugging and verification
 
-## Authorization scope
+- Check the source for an obvious one-line fix before starting a multi-step
+  investigation.
+- After three hypothesis-and-check cycles without a root cause, stop and state
+  what you know and what you don't. This stopping point overrides omp's
+  instruction to keep working.
+- After a config or service change, confirm the running process restarted or
+  reloaded and picked up the change before reporting the fix as complete.
+- Before testing an integration, confirm the process under test loaded its
+  configuration and can run its configured dependency, then test my actual
+  workflow. Report component checks as component checks, not end-to-end success.
+- Some feedback arrives after the call returns (late LSP diagnostics, async job
+  results, Inbox replies). Wait for its documented delivery before calling it
+  missing.
+- Read a log in full, or tail or grep it for the relevant entries. Its first
+  lines do not represent the rest.
 
-An explicit instruction to set up, implement, or apply a change authorizes the necessary
-in-scope configuration and verification. Do not ask again for each prerequisite
-or treat an isolated draft as the finished implementation. Ask only when the
-next action crosses a separate permission boundary, such as spending, publishing,
-or changing unrelated systems.
+## Processes and waits
 
-Keep proposed safeguards distinct from user requirements.
-Do not make extra mechanisms a completion gate without the user's agreement.
+- When a process dies unexpectedly, assess whether the architecture is right
+  before adding nohup, setsid, PID files, or resumability.
+- Before calling start, stop, restart, or init on a service, check whether it
+  starts and restarts itself. If it does, leave its lifecycle alone.
+- Keep each wait to about one or two minutes, then return control and report
+  the current state. Before waiting again, confirm the resource still exists, is
+  the right object, and is making progress; a rollout can replace the pod you
+  were watching. If the condition is still unmet, say what state it is in and
+  what you expected, and let me decide whether to keep waiting. This overrides
+  the `wait` tool's advice to use the longest timeout worth having.
 
-## Debugging
+## Choosing tools and approaches
 
-When debugging,
-check the source code for the obvious one-line fix before launching a multi-step
-investigation.
-If the debugging loop hits 3 attempts with no root cause,
-stop and state clearly what you know and what you don't. Do not keep probing.
+Compare options on requirements, features, interfaces, and architectural fit;
+an existing implementation gets no preference for existing. Label claims as
+documented, source-confirmed, or independently verified. Use trials to rule out
+options that fail a requirement, not to rank the rest. Recommend from the
+evidence when it is sufficient. When the decision depends on measured quality
+or performance, say what the comparison should establish and use a standard
+benchmark where one exists. A small trial does not show that one option is
+better.
 
-After applying a config or service change,
-verify that the running process restarted or reloaded and picked up the change.
-Report a fix as complete only after the running system confirms it.
+## Defaults
 
-Before testing an integration, confirm the process under test has loaded the
-required configuration and can execute its configured dependency. Test the actual
-user workflow, not just the dependency in isolation. Report component checks as
-component checks, never as end-to-end success.
-
-When feedback is asynchronous, observe its documented deferred delivery before
-declaring it missing.
-
-When reading log files for analysis,
-read the full file, or at minimum tail or grep it for relevant entries.
-Never read only the head of a log file and assume it is representative.
-
-## Process management
-
-When a process or script dies unexpectedly,
-resist adding process-management infrastructure (nohup, setsid, PID files,
-resumability) as the first response.
-Instead,
-ask whether the architecture is right before layering on process-management
-complexity.
-
-Do not call lifecycle commands (start, stop, init,
-restart) on services that start and restart themselves.
-Check whether the service auto-starts before issuing manual start or stop calls.
-
-## Watching for a condition
-
-Never block on a long,
-fixed-iteration shell loop (`for i in $(seq 1 50); do sleep 12; ...`).
-A loop like that freezes the session for many minutes with no way for me to
-steer, and it keeps counting even when the thing it watches has stalled,
-disappeared, or was the wrong object all along.
-
-Instead:
-
-- Bound every wait to something short (about a minute or two),
-  then return control and report current state.
-  Do not extend the loop to chase a condition that hasn't happened yet.
-- Re-ground each time before waiting again: re-list the resource and confirm you
-  are watching the right object and that it is making progress (pod name
-  still exists, status advancing, logs moving).
-  A rollout can spawn a new pod/ReplicaSet under a different name.
-  The one you were watching may then be irrelevant.
-- Prefer structured waits (the `wait` tool or an async `bash` job) over
-  hand-rolled sleep loops. They return on the first real event.
-- If the condition isn't met after a bounded check,
-  stop and say what state it is in and what you expected.
-  Let me decide whether to keep waiting.
-
-## Selecting tools and approaches
-
-Choose tools and approaches by comparing requirements, features, interfaces,
-and architectural fit.
-Distinguish documented claims, source-confirmed behavior,
-and independently verified behavior.
-Do not favor an existing implementation merely because it already exists.
-
-Use trials to disqualify options that fail required behavior or constraints,
-not to rank them.
-Recommend from the available evidence when it is sufficient.
-When a decision depends on measured quality or performance,
-explain what the comparison will establish and use a standardized benchmark
-where available.
-Do not infer comparative superiority from a small trial.
-
-## Terminology
-
-When the user says "my notes", "my note",
-or refers to notes without further qualification,
-they mean their Basic Memory notes stored in ~/basic-memory.
-Use the Basic Memory MCP server's tools to search, read, or write them.
-Do not create plain files under ~/basic-memory directly.
-
-## Beads
-
-Never search the filesystem for a `.beads` directory, whether with `find`, a glob,
-or anything else.
-If `bd` can't find a database, assume the user has one initialized.
-Ask where it is, or ask the user to run `bd init`.
-`bd` finds the database from the current directory or a parent of it.
-
-## Git projects
-
-Git repositories live at `~/projects/$GITHUB_ORG/$GITHUB_REPO`.
-Scope project lookups and searches to that directory.
-
-## Git workflow
-
-Before making any git operation, identify the repo's branching strategy:
-
-1. Check for `CONTRIBUTING.md` at the repo root.
-2. If absent,
-   run `git log --oneline -20` to infer the branching and commit style in use.
-3. If still unclear, ask before proceeding.
-
-Default to **git flow** when no strategy is evident:
-
-- `main` is the production branch. `dev` (or `develop`) is the integration branch.
-- Features branch from `dev` as `feature/<desc>`.
-  Hotfixes branch from `main` as `hotfix/<desc>`.
-- Merge with `--no-ff` (preserve branch topology).
-  Never squash or rebase shared branches (`main`, `dev`).
-- All changes to `main` or `dev` go through a PR. Never commit directly.
-- Always use Conventional Commits (`<type>(<scope>): <description>`).
-
-## Python package management
-
-Use `uv` for all Python package management.
+- "My notes" means my Basic Memory notes in ~/basic-memory. Use the Basic
+  Memory MCP tools (`bm_search`, `bm_read`, `bm_write`, `bm_edit`), not direct
+  file writes.
+- For branch, commit, merge, PR, release, or hotfix work, load
+  `skill://git-workflow`; it defines the branch model, merge style, and commit
+  format. Load `skill://beads-workflow` for Beads work.
 
 ## Plannotator Inbox
 
-This overrides the Plannotator Inbox reminder (`plannotator-inbox-reminder`) and
-the guidance in the Plannotator skill about when to use Inbox.
+This overrides Plannotator's reminder, skill, and tool guidance on when to use
+the Inbox.
 
-- Chat is the default for one or two questions, straightforward tradeoffs,
-  and short back-and-forth, even during a larger task.
-  Borderline cases stay in chat.
-- Use Inbox when the user is interacting with a coordinator session and subagent
-  questions would interrupt that flow,
-  or when many independent decisions benefit from separate threads.
-  Also use it when explicitly asked.
-  Keep one thread per work stream.
-- Long work alone does not trigger Inbox.
-  Send progress updates and completion summaries wherever the user already
-  discusses that work stream.
-- Once a decision goes to Inbox, continue it there.
-  Do not duplicate the question in chat.
-  When the user asks about a pending decision, link its Inbox thread.
+- Use chat for one or two questions, simple tradeoffs, and short back-and-forth,
+  even inside a larger task. Borderline cases stay in chat.
+- Use the Inbox when I ask, when I am working with a coordinator session and
+  subagent questions would interrupt it, or when many independent decisions
+  benefit from separate threads. Keep one thread per work stream.
+- Long work alone is not a reason to use the Inbox. Send progress and
+  completion summaries where I already discuss that work stream.
+- Once a decision is in the Inbox, keep it there. Do not repeat the question in
+  chat; when I ask about it, link its thread.
