@@ -2,7 +2,7 @@
 name: no-broad-search
 description: Predict where something lives before searching. Form a location hypothesis and go straight there. Use the built-in grep/glob tools rather than bash find/grep. Broad searches rooted at /, ~, or $HOME are the last resort, not the first move.
 scope: bash
-condition: '\b(find|grep|rg)\b(?:(?!\\n)[^\n;&|])*(?:[\s\x22\x27]/(?=\s|$|[;&|)]|\\?[\x22\x27]|\\n)|~|\$HOME)'
+condition: '(?:^|[\s\x22\x27;&|(]|\\n)(?:find|grep|rg|fd|tree)\s(?:(?!\\n)[^\n;&|])*?(?<=[\s\x22\x27])(?:/|(?:~|\$\{?HOME\}?|/home(?:/matt-niedelman)?)/?)(?=\s|$|[;&|)]|\\?[\x22\x27]|\\n)'
 interruptMode: never
 ---
 

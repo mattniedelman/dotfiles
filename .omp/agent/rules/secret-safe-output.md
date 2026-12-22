@@ -3,7 +3,7 @@ name: secret-safe-output
 description: Inspect credential metadata by field allowlist instead of dumping secrets.
 scope: bash
 condition:
-  - '\b(?:cat|head|tail)[ \t]+(?:(?!\\n)[^\n;&|])*(?:auth\.json|credentials(?:\.json)?|secrets\.(?:yml|yaml)|\.env)(?=\s|$|\\?[\x22\x27]|\\n)'
+  - '\b(?:cat|bat|head|tail|less)[ \t]+(?:(?!\\n|\x22,\x22)[^\n;&|])*(?:auth\.json|credentials(?:\.json)?|secrets\.(?:yml|yaml)|\.netrc|\.env(?:\.local)?)(?=\s|$|[;&|)]|\\?[\x22\x27]|\\n)'
   - '(?:^\s*|\x22command\x22\s*:\s*\x22\s*)(?:env|printenv|export\s+-p)\s*(?=$|\x22)'
 interruptMode: never
 ---

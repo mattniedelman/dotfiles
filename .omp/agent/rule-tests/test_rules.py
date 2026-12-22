@@ -47,6 +47,14 @@ def main():
         (rules / "explicit-git-staging.md", "printf '%s\\n' git add .", True),
         (rules / "secret-safe-output.md", "printf '%s\\n' cat fixture/auth.json", True),
         (rules / "no-sleep-to-wait.md", "printf '%s\\n' sleep 5", True),
+        (rules / "no-broad-search.md", "rg needle ~/projects/org/repo", False),
+        (rules / "no-broad-search.md", "find $HOME/.config/mise -name '*.toml'", False),
+        (rules / "no-broad-search.md", "find /home/matt-niedelman -maxdepth 6", True),
+        (rules / "explicit-git-staging.md", "git add -A; git status", True),
+        (rules / "explicit-git-staging.md", "git -C repo add -A", True),
+        (rules / "explicit-git-staging.md", "git add ./src/main.ts", False),
+        (rules / "secret-safe-output.md", "cat .env.local", True),
+        (rules / "secret-safe-output.md", "cat .env;ls", True),
     ]
     count = 0
     for rule, snippet, positive in cases:
