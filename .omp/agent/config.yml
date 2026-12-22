@@ -2,6 +2,7 @@ setupVersion: 3
 disabledProviders:
   - claude
   - claude-md
+  - llama.cpp
 skills:
   enableAgentsUser: false
   customDirectories:
@@ -27,12 +28,12 @@ hindsight:
   globalScope: true
   bankId: omp
   mentalModelMaxTokens: 1000
+  recallBudget: low
   autoRetain: true
 tools:
   approvalMode: yolo
   approval:
     bash: allow
-    hub: allow
     task: allow
     eval: allow
     debug: allow
@@ -42,27 +43,67 @@ tools:
     mcp__plugin_slack_slack_slack_add_reaction: prompt
     mcp__plugin_slack_slack_slack_create_canvas: prompt
     mcp__plugin_slack_slack_slack_update_canvas: prompt
+    mcp__plugin_slack_slack_slack_create_conversation: prompt
+    mcp__plugin_slack_slack_slack_complete_file_upload: prompt
+    mcp__plugin_slack_slack_slack_create_list: prompt
+    mcp__plugin_slack_slack_slack_update_list: prompt
+    mcp__plugin_slack_slack_slack_add_list_record: prompt
+    mcp__plugin_slack_slack_slack_update_list_record: prompt
+    mcp__plugin_slack_slack_slack_add_list_comment: prompt
+    mcp__plugin_slack_slack_slack_update_list_comment: prompt
 bash:
   patterns:
     - match: sudo *
       approval: deny
-    - match: git push --force*
+    - match: /usr/bin/sudo *
+      approval: deny
+    - match: bash -*c sudo *
+      approval: deny
+    - match: sh -*c sudo *
       approval: deny
     - match: git push *--force*
       approval: deny
+    - match: git push* -f*
+      approval: deny
+    - match: git push -uf*
+      approval: deny
+    - match: git push* +*
+      approval: deny
+    - match: git -* push *--force*
+      approval: deny
+    - match: git -* push* -f*
+      approval: deny
     - match: git reset --hard*
       approval: prompt
-    - match: git clean -f*
+    - match: git clean -*f*
+      approval: prompt
+    - match: git -* clean -*f*
       approval: prompt
     - match: dd *
       approval: deny
-    - match: mkfs *
+    - match: mkfs*
+      approval: deny
+    - match: rm -rf ~
+      approval: deny
+    - match: rm -rf ~/
+      approval: deny
+    - match: rm -rf $HOME
+      approval: deny
+    - match: rm -rf "$HOME"
       approval: deny
     - match: pip install*
       approval: deny
     - match: pip3 install*
       approval: deny
-    - match: "* -m pip *"
+    - match: "*/bin/pip install*"
+      approval: deny
+    - match: "*/bin/pip3 install*"
+      approval: deny
+    - match: "python* -m pip *"
+      approval: deny
+    - match: "*/bin/python* -m pip *"
+      approval: deny
+    - match: "uv run *python* -m pip *"
       approval: deny
   autoBackground:
     thresholdMs: 30000
@@ -99,7 +140,6 @@ compaction:
   idleEnabled: true
   methodOrder:
     - remote
-    - handoff
     - shake
     - soft
   experimentalContextManagement: true
@@ -173,6 +213,8 @@ shellPath: /usr/bin/bash
 extensions: []
 isolation:
   backend: auto
+marketplace:
+  autoUpdate: "off"
 retry:
   fallbackChains:
     web:
@@ -180,7 +222,7 @@ retry:
       - web/firecrawl
       - web/keenable
       - web/duckduckgo
-  maxRetries: 3
+  maxRetries: 6
   maxDelayMs: 30000
   modelFallback: false
 update:
