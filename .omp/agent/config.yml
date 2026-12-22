@@ -140,7 +140,6 @@ compaction:
   idleEnabled: false
   methodOrder:
     - remote
-    - shake
     - soft
   experimentalContextManagement: true
   handoffSaveToDisk: true
