@@ -137,7 +137,7 @@ doubleEscapeAction: tree
 features:
   unexpectedStopDetection: mechanical
 compaction:
-  idleEnabled: true
+  idleEnabled: false
   methodOrder:
     - remote
     - shake
@@ -217,6 +217,8 @@ marketplace:
   autoUpdate: "off"
 retry:
   fallbackChains:
+    "litellm/us.anthropic.claude-opus-5-6":
+      - "litellm/us.openai.gpt-6.1-sol:high"
     web:
       - web/exa
       - web/firecrawl
@@ -224,7 +226,7 @@ retry:
       - web/duckduckgo
   maxRetries: 6
   maxDelayMs: 30000
-  modelFallback: false
+  modelFallback: true
 update:
   auto: false
 composer:
