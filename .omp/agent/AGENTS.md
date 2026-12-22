@@ -66,6 +66,29 @@ or performance, say what the comparison should establish and use a standard
 benchmark where one exists. A small trial does not show that one option is
 better.
 
+## Background work
+
+Prefer a background owner for substantial authorized execution to keep the main
+session available for conversation and steering, including tightly coupled work.
+Use multiple workers when a useful split helps. Do not duplicate worker edits
+or immediately enter a wait when independent interaction can continue.
+Keep concurrency task-driven. Preserve explicit inline requests and all
+authorization boundaries. Report any higher-priority restriction that prevents
+this arrangement.
+
+## Beads
+
+Where a repository already uses Beads, use the task's Bead as the durable task
+record. Put scope and constraints in its description and observable completion
+conditions in acceptance criteria. Link or append decisions and evidence.
+Keep ownership, status, and real dependencies accurate. Record verification
+and remaining work before closing.
+
+Assignments, required plans, and generated briefs reference that record as
+execution views. Notebooks and ledgers retain runtime state. Preserve durable
+decisions in or through the Bead before deleting scratch artifacts. Do not
+initialize Beads elsewhere or create an issue for every tiny action.
+
 ## Defaults
 
 - When the user refers to their notes, that means their Basic Memory notes in
