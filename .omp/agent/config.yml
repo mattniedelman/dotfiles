@@ -8,12 +8,12 @@ skills:
   customDirectories:
     - /home/matt-niedelman/.agents/skills
 modelRoles:
-  default: litellm/us.anthropic.claude-opus-5-5:medium
+  default: litellm/us.openai.gpt-6.1-sol:high
   slow: litellm/us.anthropic.claude-opus-5-5:high
   plan: litellm/us.anthropic.claude-opus-5-5:high
   web: web/parallel
   judge: litellm/us.anthropic.claude-haiku-5-5
-  task: litellm/us.anthropic.gpt-6.1-terra
+  task: litellm/us.openai.gpt-5.6-terra
   advisor: litellm/us.openai.gpt-6.1-sol:high
   commit: "@smol:low"
   tiny: "@smol:low"
@@ -28,7 +28,7 @@ hindsight:
   globalScope: true
   bankId: omp
   mentalModelMaxTokens: 1000
-  recallBudget: low
+  recallBudget: mid
   autoRetain: true
 tools:
   approvalMode: yolo
@@ -125,7 +125,7 @@ tui:
 display:
   cacheMissMarker: true
   shimmer: disabled
-personality: default
+personality: none
 advisor:
   enabled: true
   reviewInterval: 1
