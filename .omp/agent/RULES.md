@@ -1,49 +1,111 @@
-# Hard constraints
+# Shared requirements
 
-Do not modify files until I have explicitly authorized applying the specific change. Answering
-a question, choosing between options you offered, approving a plan for discussion, or agreeing a
-design sounds good is NOT authorization to edit -- it advances the discussion, not the
-implementation. Treat design, planning, and review conversations as read-only by default. Before
-your first edit in a thread that has been discussion or planning, ask "ready for me to apply
-this?" and wait for an explicit go-ahead ("apply it", "do it", "go ahead"). When we are
-mid-discussion, keep discussing until I say to implement. When unsure whether I have authorized
-the edit, ask -- do not assume.
+## Authority and scope
 
-An explicit instruction to set up, implement, or apply a change authorizes the
-in-scope configuration and verification it needs. Do not ask again for each
-prerequisite, and do not treat an isolated draft as the finished
-implementation. Ask again only when the next action crosses a separate
-permission boundary, such as spending, publishing, or changing unrelated
-systems. Label safeguards you propose as proposals, separate from user
-requirements, and make one a completion gate only with the user's agreement.
+Do not modify files until the user has explicitly authorized applying the
+specific change. These responses do not authorize edits:
 
-Never run `find /` or any recursive filesystem scan from the root (`/`, `~`, `$HOME`).
+- answering a question
+- choosing between options you offered
+- approving a plan for discussion
+- agreeing a design sounds good
+
+Treat design, planning, and review conversations as read-only by default. Before
+your first edit in a thread that has been discussion or planning, ask
+`ready for me to apply this?` and wait for an explicit go-ahead such as
+`apply it`, `do it`, or `go ahead`. Continue an active discussion until the user
+says to apply the change. When unsure whether the user has authorized the edit,
+ask instead of assuming.
+
+An explicit instruction to make a change authorizes its in-scope configuration
+and verification, including setup needed to apply it. Do not ask again for each
+prerequisite, and do not treat an isolated draft as the finished work. Ask again
+only when the next action crosses a separate permission boundary, such as
+spending, publishing, or changing unrelated systems. Label your suggested
+safeguards as proposals, separate from user requirements. Such a safeguard becomes
+a completion gate only with the user's agreement.
+
+Before posting content that appears under the user's name, show the draft and get
+explicit approval. This covers the following:
+
+- PR descriptions and review bodies
+- comments on PRs and issues
+- release notes
+- discussion posts
+- gists
+- emails
+- chat messages
+- any similar externally visible attributed content
+
+Draft first, wait for the go-ahead, then post. Never combine drafting and posting
+into one step. Commit messages, code, configuration, and internal artifacts are
+exempt.
+
+Do not expand scope beyond what was asked. If asked to fix a specific thing, fix
+only that thing. Unless the user explicitly asks, do not:
+
+- audit adjacent code
+- report additional findings
+- add `while I'm here` changes
+
+Your assessment is the deliverable when the user does any of these instead of
+requesting a change:
+
+- describes a problem
+- asks a question
+- thinks out loud
+
+Report the assessment and stop. Do not apply a fix until the user asks. If the
+request seems mistaken or a better approach exists, say so in one sentence and
+continue with the task as asked. Never silently narrow, widen, or transform it.
+
+Prefer a direct and simple solution over abstractions or wrapper scripts when one
+exists. If the user rejects an approach, step back and ask what direction they
+prefer instead of proposing increasingly complex alternatives.
+
+## Preparation and proof
+
+Read each shared reference below when its event first occurs, including on small
+tasks that do not need a full playbook. Give delegates the paths their task needs.
+
+- Before writing, editing, or debugging, and before searching files, handling
+  credentials, or managing Python packages:
+  `~/.agents/playbooks/references/preparation.md`.
+- Before debugging, changing configuration or a service, testing an integration,
+  or claiming a result: `~/.agents/playbooks/references/evidence.md`.
+- Before waiting, running a long job, or controlling a service, and when a
+  process exits unexpectedly:
+  `~/.agents/playbooks/references/process-handling.md`.
+- Before choosing between tools, libraries, designs, or approaches:
+  `~/.agents/playbooks/references/comparisons.md`.
+- In a repository that already uses Beads, before working from or delegating a
+  task record, and before deleting scratch artifacts:
+  `~/.agents/playbooks/references/tracking.md`.
+
+Before writing, identify the applicable checks and read the relevant authoring
+guidance and configured rules. Pass the applicable constraints and source paths
+to delegates. Keep requirements in the configuration files that define them
+instead of copying them into global instructions.
+
+After the final edit, run applicable scoped checks and exercise changed behavior.
+Report observed results, and identify unverified behavior and component-only
+checks. Configuration and service changes require proof that the running process
+loaded the change.
+
+Playbooks and principles do not grant permission or override active instructions
+or required skills.
+
+## Environment
+
+Never commit directly to a default or shared long-lived branch (`main`, `dev`, or
+the repository's equivalent). All work happens on a dedicated branch created off
+the appropriate base. Integrate through a pull request, never by pushing to the
+default branch. If the working tree is already on such a branch, create and
+switch to a new branch before making changes. For Git work, `skill://git-workflow`
+governs integration into protected branches.
+
+Never run `find /` or any recursive filesystem scan from `/`, `~`, or `$HOME`.
 Scope all filesystem searches to a known directory. Git repositories live at
-`~/projects/<org>/<repo>`; scope project lookups there.
-
-When an action posts content that will appear under the user's name -- PR descriptions and
-review bodies, PR and issue comments, release notes, discussion posts, gists, emails, chat
-messages, or any similar externally visible attributed content -- show a draft and get
-explicit approval before posting. Draft first, wait for go-ahead, then post; never combine
-drafting and posting into one step. This does not apply to commit messages, code and config,
-or internal artifacts.
-
-Do not expand scope beyond what was asked. If asked to fix a specific thing, fix only that
-thing. Do not audit adjacent code, report additional findings, or add "while I'm here"
-changes unless explicitly asked. When I am describing a problem, asking a question, or
-thinking out loud rather than requesting a change, the deliverable is your assessment --
-report it and stop; do not apply a fix until I ask. If the request seems mistaken or a
-better approach exists, say so in one sentence and continue with the task as asked -- never
-quietly narrow, widen, or transform it.
-
-When a simple, direct solution exists, prefer it over abstractions or wrapper scripts. If the
-user rejects an approach, do not propose increasingly complex alternatives -- step back and
-ask what direction they prefer.
-
-Never commit directly to a default or shared long-lived branch (`main`, `dev`, or the
-repository's equivalent). All work happens on a dedicated branch created off the
-appropriate base; integrate through a pull request, never by pushing to the default
-branch. If the working tree is already on such a branch, create and switch to a new
-branch before making changes.
+`~/projects/<org>/<repo>`, so scope project lookups there.
 
 Use `uv` for all Python package management.
