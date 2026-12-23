@@ -24,6 +24,10 @@ Each adapted file has the same filename as its source.
 | `opening-a-pr.md`, `babysit.md`, `shipping.md` | Existing Git and PR methods replace source scripts. Attributed content requires draft approval; the approved external process handles protected-branch integration. |
 | `worktree-cleanup.md` | Worktrunk and explicit deletion authority replace source audit scripts. Active and unsaved work remain protected. |
 
+`session-pickup.md` and `pause-safely.md` also adapt
+`plugins/pstack/skills/poteto-mode/references/resume-storage.md`. Its
+`resume.mjs` store is not carried over.
+
 The pages `documentation.md`, `dependency-upgrade.md`,
 `configuration-service-change.md`, and `read-only-review.md` are local additions.
 They compose existing skills rather than copy an upstream playbook.

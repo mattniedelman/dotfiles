@@ -29,7 +29,7 @@ worker's slice needs. A worker reads them on the same events.
 |---|---|
 | Create or change a skill | [Authoring a skill](authoring-a-skill.md) |
 | Continue unattended toward a stated exit condition | [Autonomous run](autonomous-run.md) |
-| Take an authorized queue of pull requests from build through merge | [Autopilot full](autopilot-full.md) |
+| Build an authorized queue of pull requests to merge-ready | [Autopilot full](autopilot-full.md); [integration](shipping.md) follows current policy |
 | Take a queue of pull requests to verified, without merging | [Autopilot stack](autopilot-stack.md) |
 | Watch a pull request, its review threads, or its CI | [Babysit](babysit.md) |
 | Fix a defect | [Bug fix](bug-fix.md) |

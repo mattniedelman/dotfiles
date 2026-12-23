@@ -27,7 +27,7 @@ Read the [contract](contract.md), [preparation](references/preparation.md), [evi
 6. Commit verified checkpoints when the request authorizes the edits, following `skill://conventional-commits` and `skill://git-workflow`. Investigation and planning are not committed.
 7. Handle discoveries by scope. A problem that blocks the exit condition and sits inside the authorized scope is yours to fix, such as a flaky check that this change introduced. Report any other blocker with its evidence and leave it unfixed. Leave unrelated problems alone.
 8. Record each iteration in the existing task record, including what changed and the check result. Note whether the exit condition moved. In a repository that uses Beads, follow `skill://beads-workflow`.
-9. When progress stalls, change the approach: re-read the evidence, check the premise, or try a different hypothesis. A stall is no reason to end the run or weaken the exit condition.
+9. When progress stalls, change the approach: re-read the evidence, check the premise, or try a different hypothesis. A stall is no reason to weaken the exit condition. After three hypothesis-and-check cycles without a root cause, end the run and report what you know and what you don't, per [evidence](references/evidence.md). This limit overrides the instruction to keep going.
 
 ## Method handoffs
 

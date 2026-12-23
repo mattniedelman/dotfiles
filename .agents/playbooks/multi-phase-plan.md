@@ -17,7 +17,7 @@ The user asks to plan work that needs several phases or several pull requests. W
 ## Prepare
 
 1. Resolve the goal, constraints, and acceptance criteria. Reuse an approved design if one exists.
-2. Run `skill://brainstorming` when its trigger applies, and follow `skill://writing-plans` for the plan format and its gates. The requirements below add to that method and do not create a second artifact.
+2. Run `skill://brainstorming` when its trigger applies, and follow `skill://writing-plans` for the plan format and its gates. Save a plan file only under the condition in Permissions. The requirements below add to that method and do not create a second artifact.
 3. Read the affected code and identify the owners of shared files, interfaces, and state.
 
 ## Steps
@@ -45,11 +45,11 @@ The user asks to plan work that needs several phases or several pull requests. W
 
 ## Done when
 
-The plan file exists, every unit has checkboxes and a verification path, and the reply gives the path, the unit identifiers with dependencies, the units held for review, and what remains unproven. Stop after sending that reply.
+The plan is in the reply, or in a file when a written file was requested or authorized. Every unit has checkboxes and a verification path. The reply gives the unit identifiers with dependencies, the units held for review, what remains unproven, and the file path if a file was written. Stop after sending that reply.
 
 ## Permissions
 
-Writing the plan file is within the request. Each of these needs a separate explicit go:
+A planning request is read-only. Deliver the plan in the reply. Write a plan file only when the user explicitly asks for a written file or authorizes saving one. Each of these also needs a separate explicit go:
 
 - creating branches or pull requests
 - running prototypes

@@ -28,6 +28,8 @@ A process that is running now spins, leaks, hangs, glitches, or produces wrong o
    - Leak: heap snapshots taken at intervals.
    - Browser or UI glitch: record a DevTools trace and console output in the eval `browser` namespace. Add screenshots.
    - Hang: thread stacks and wait reasons (`debug` tool or the runtime's dumper).
+
+   A restricted worker may lack `browser` or `debug`. Use a capture tool the session does have, or report which capture could not run and ask the parent or user for it.
 2. Save the artifact and note its path, time, and capture command.
 3. Reduce it to the specific cause. Examples are the hot function or the retainer chain from the leaked object to a garbage collection root. A loop that runs without input is another. Parse large artifacts in a subagent and keep the reduced finding.
 4. State one hypothesis and the observation that would refute it.
@@ -48,4 +50,4 @@ The reply gives the signal captured, the reduced finding, how the mechanism was 
 
 ## Permissions
 
-Observe the identified process within the requested scope. Attaching to another process requires explicit authority. Get authority before lifecycle actions or code edits outside that scope.
+Observation only. You need explicit authorization to attach to a process the user did not identify. Stopping or restarting any process, or editing its code, also needs explicit authorization.

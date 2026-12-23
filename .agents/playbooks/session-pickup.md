@@ -19,7 +19,7 @@ Find the trail in this order, and stop once it gives a resume point:
 1. A checkpoint the user named, or one left by [pause safely](pause-safely.md). Open every artifact it links.
 2. Tracker entries for the work, per [tracking](references/tracking.md).
 3. Repository state, including the branch, worktree, commits, and uncommitted changes.
-4. Session history: `session://` and `history://`, or the eval `archive` namespace. Include transcripts from a previous harness when the work started there. Search within the project's history, not the home directory.
+4. Session history: `session://` and `history://`, or the eval `archive` namespace, where the session provides them. If a restricted worker lacks history access, request the transcript from the parent or user. Include transcripts from a previous harness when the work started there. Search within the project's history, not the home directory.
 
 A missing, unreadable, or changed checkpoint is a gap to report. Do not treat it as proof that nothing was saved.
 
