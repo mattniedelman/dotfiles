@@ -78,9 +78,10 @@ tasks that do not need a full playbook. Give delegates the paths their task need
   `~/.agents/playbooks/references/process-handling.md`.
 - Before choosing between tools, libraries, designs, or approaches:
   `~/.agents/playbooks/references/comparisons.md`.
-- In a repository that already uses Beads, before working from or delegating a
-  task record, and before deleting scratch artifacts:
-  `~/.agents/playbooks/references/tracking.md`.
+- In a repository that already uses Beads, before working from a task record.
+  With or without Beads, before delegating a task record or deleting scratch
+  artifacts: `~/.agents/playbooks/references/tracking.md`. Do not initialize
+  Beads in a repository that lacks it.
 
 Before writing, identify the applicable checks and read the relevant authoring
 guidance and configured rules. Pass the applicable constraints and source paths
@@ -88,6 +89,8 @@ to delegates. Keep requirements in the configuration files that define them
 instead of copying them into global instructions.
 
 After the final edit, run applicable scoped checks and exercise changed behavior.
+If the assignment leaves verification to the parent, report the checks to run
+instead.
 Report observed results, and identify unverified behavior and component-only
 checks. Configuration and service changes require proof that the running process
 loaded the change.
