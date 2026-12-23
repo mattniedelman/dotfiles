@@ -78,10 +78,12 @@ tasks that do not need a full playbook. Give delegates the paths their task need
   `~/.agents/playbooks/references/process-handling.md`.
 - Before choosing between tools, libraries, designs, or approaches:
   `~/.agents/playbooks/references/comparisons.md`.
-- In a repository that already uses Beads, before working from a task record.
-  With or without Beads, before delegating a task record or deleting scratch
-  artifacts: `~/.agents/playbooks/references/tracking.md`. Do not initialize
-  Beads in a repository that lacks it.
+- Before working from a Bead in a repository that already uses Beads:
+  `~/.agents/playbooks/references/tracking.md`.
+- Before delegating an existing task record or deleting scratch artifacts:
+  `~/.agents/playbooks/references/tracking.md`.
+
+Do not initialize Beads in a repository that lacks it.
 
 Before writing, identify the applicable checks and read the relevant authoring
 guidance and configured rules. Pass the applicable constraints and source paths
