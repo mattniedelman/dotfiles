@@ -508,6 +508,7 @@ phase = "pre-packages"
 "~/.config/vale" = {}
 
 # Home root
+"~/.agents/playbooks" = { mode = "symlink" }
 "~/.gitconfig" = { mode = "symlink" }
 
 # ~/.omp — symlink-each; agent/ has private files (config.yml, mcp.json)
